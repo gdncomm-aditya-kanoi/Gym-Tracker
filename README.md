@@ -8,7 +8,7 @@ It needs a free web address once, so Safari can install it. GitHub Pages gives y
 
 1. Make a free account at **github.com**.
 2. Top right **+** › **New repository**. Name: `gym`. Choose **Public**. Click **Create repository**.
-3. Click **uploading an existing file**. Drag in all 6 files from this folder: `index.html`, `sw.js`, `manifest.json`, `icon-180.png`, `icon-192.png`, `icon-512.png`. Click **Commit changes**.
+3. Click **uploading an existing file**. Drag in all 7 files from this folder: `index.html`, `sw.js`, `manifest.json`, `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png`. Click **Commit changes**.
 4. Go to **Settings** › **Pages**. Under Branch choose **main** and **/ (root)**, then **Save**.
 5. Wait 1–2 minutes and refresh. The page shows your address, like `https://yourname.github.io/gym/`.
 

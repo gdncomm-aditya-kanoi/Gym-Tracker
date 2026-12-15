@@ -5,21 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Gym">
-<meta name="theme-color" content="#0E0F12">
+<meta name="theme-color" content="#E7E6FA">
 <link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="icon-192.png">
 <link rel="manifest" href="manifest.json">
 <title>Gym Tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@300;400;500;600&display=swap">
 <style>
 :root{
-  --bg:#0E0F12; --surface:#17191E; --surface2:#20232A; --line:#2A2E36; --line2:#3A3F49;
-  --text:#F2F3F5; --soft:#DADDE2; --muted:#9AA1AD; --faint:#6F7684;
-  --accent:#C6F432; --accent-ink:#0E0F12; --blue:#5BC0FF; --danger:#FF8A5B;
-  --display:'Space Grotesk', Inter, system-ui, sans-serif;
+  --bg:#EEF0FB; --surface:#FFFFFF; --surface2:#F1F2FA; --line:#E4E6F3; --line2:#CDD1E6;
+  --text:#16173A; --soft:#3D4066; --muted:#7B7F9E; --faint:#A8ACC6;
+  --accent:#7B6CF6; --accent-ink:#FFFFFF; --blue:#3C97EE; --danger:#EE5D79;
+  --navy:#15163F; --grad:linear-gradient(135deg,#6FBCF8 0%,#8C8CF6 55%,#B89BF6 100%);
+  --tint:rgba(123,108,246,.10); --shadow:0 10px 30px -12px rgba(60,64,140,.22);
+  --display:'Outfit', Inter, system-ui, sans-serif;
   --body:Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --safe-top:env(safe-area-inset-top, 0px); --safe-bottom:env(safe-area-inset-bottom, 0px);
 }
@@ -89,7 +92,7 @@ nav.tabs svg{width:22px;height:22px}
 .sets input::placeholder{color:var(--faint)}
 .tick{width:44px;height:44px;border-radius:12px;border:0;background:var(--surface2);color:var(--faint);display:flex;align-items:center;justify-content:center}
 .tick.on{background:var(--accent);color:var(--accent-ink)}
-.set-done input{background:rgba(198,244,50,.12)}
+.set-done input{background:var(--tint)}
 
 /* machine choice on cardio cards */
 .modes{display:flex;flex-wrap:wrap;gap:6px}
@@ -98,7 +101,7 @@ nav.tabs svg{width:22px;height:22px}
 
 /* stretch checklists */
 .chk{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border:0;border-radius:12px;background:var(--surface2);color:var(--text);text-align:left}
-.chk[aria-pressed="true"]{background:rgba(198,244,50,.10)}
+.chk[aria-pressed="true"]{background:var(--tint)}
 .chk .cbox{flex-shrink:0;width:24px;height:24px;border-radius:7px;border:1.5px solid var(--line2);display:flex;align-items:center;justify-content:center;color:transparent}
 .chk[aria-pressed="true"] .cbox{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .chk .txt{display:flex;flex-direction:column;gap:2px;flex-grow:1;min-width:0}
@@ -108,16 +111,16 @@ nav.tabs svg{width:22px;height:22px}
 .water{color:var(--blue)}
 
 /* missed days and date pickers */
-.week .missed{background:rgba(255,138,91,.16);color:var(--danger)}
+.week .missed{background:rgba(238,93,121,.12);color:var(--danger)}
 .cal button.d{border:0;width:100%;background:transparent;font:inherit;font-size:13px;padding:0}
-.cal .d.missed{background:rgba(255,138,91,.18);color:var(--danger);font-weight:700}
+.cal .d.missed{background:rgba(238,93,121,.14);color:var(--danger);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .datepick{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .datepick label{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
-.datepick input{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:0 10px;font-size:15px;color-scheme:dark}
+.datepick input{height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface2);color:var(--text);padding:0 10px;font-size:15px;color-scheme:light}
 .mode.miss[aria-pressed="true"]{background:var(--danger);border-color:var(--danger);color:var(--accent-ink)}
-input[type=date].input,input[type=time].input{color-scheme:dark;min-width:0;width:100%}
+input[type=date].input,input[type=time].input{color-scheme:light;min-width:0;width:100%}
 
 /* calendar */
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
@@ -136,7 +139,7 @@ input[type=date].input,input[type=time].input{color-scheme:dark;min-width:0;widt
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 
 /* sheet / modal */
-.overlay{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.overlay{position:fixed;inset:0;z-index:40;background:rgba(21,22,63,.32);display:flex;align-items:flex-end;justify-content:center}
 .sheet{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;border-top:1px solid var(--line);padding:18px 20px calc(24px + var(--safe-bottom))}
 .grab{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 14px}
 ol.cues{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;color:var(--soft);font-size:14px;line-height:1.45}
@@ -170,7 +173,7 @@ ol.cues{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;co
 .del{width:28px;height:44px;border:0;border-radius:10px;background:transparent;color:var(--faint);display:flex;align-items:center;justify-content:center;padding:0}
 .del:hover{color:var(--danger)}
 .kcal{font-size:12px;color:var(--accent);font-weight:600;white-space:nowrap}
-.tag{display:inline-block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:6px;background:rgba(91,192,255,.16);color:var(--blue);vertical-align:2px}
+.tag{display:inline-block;font-family:var(--body);font-size:11px;font-weight:700;letter-spacing:.03em;padding:2px 7px;border-radius:6px;background:rgba(60,151,238,.12);color:var(--blue);vertical-align:2px}
 .suggest{font-size:13px;color:var(--soft);background:var(--surface2);border-radius:10px;padding:9px 11px;line-height:1.45}
 .ctime{font-family:var(--display);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums}
 .cardio.done{outline:2px solid var(--accent)}
@@ -191,7 +194,105 @@ select.input{-webkit-appearance:none;appearance:none;background-image:linear-gra
   .toast{bottom:32px}
   h1{font-size:34px}
 }
+
+/* ---------- Theme: soft lavender, glass cards, dark pill nav ---------- */
+html,body{background:var(--bg)}
+body{background:linear-gradient(180deg,#E3E1FA 0%,#ECEEFB 260px,#F2F4FC 100%) fixed;min-height:100vh}
+h1{font-weight:400;font-size:30px;letter-spacing:-.01em}
+h2{font-weight:500;font-size:22px;letter-spacing:-.005em}
+h3{font-weight:500;font-size:18px}
+.card{background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:26px;padding:18px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.9)}
+.section-title{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:.01em}
+.big-num{font-weight:500}
+.btn{border-radius:999px;font-weight:600}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 20px -8px rgba(124,120,246,.7)}
+.btn-ghost{border-color:var(--line2);background:rgba(255,255,255,.6)}
+.btn-soft{background:var(--surface2)}
+.btn-sm{border-radius:999px}
+.icon-btn{border-radius:50%;background:#fff;box-shadow:var(--shadow)}
+.chip,.mode{border-radius:999px;background:#fff;border-color:var(--line)}
+.chip[aria-pressed="true"],.mode[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.mode.miss[aria-pressed="true"]{color:#fff}
+.pill{min-height:46px;padding:0 20px;background:#fff;color:var(--text);box-shadow:0 4px 14px -8px rgba(60,64,140,.25);white-space:nowrap;flex-shrink:0}
+.pill[aria-pressed="true"]{background:var(--navy);color:#fff}
+.input{border-radius:14px;background:#fff;border-color:var(--line)}
+.datepick input{background:#fff}
+.kcal{color:var(--accent)}
+.suggest{background:var(--tint);color:var(--soft)}
+.tag{background:rgba(123,108,246,.14);color:var(--accent)}
+
+/* bottom nav: dark floating pill; active tab grows with a gradient dot */
+nav.tabs{left:14px;right:14px;bottom:calc(10px + var(--safe-bottom));background:var(--navy);border:0;border-radius:999px;padding:7px;display:flex;gap:2px;box-shadow:0 14px 34px -12px rgba(21,22,63,.55)}
+nav.tabs button{flex:1 1 0;min-width:0;flex-direction:row;gap:10px;min-height:52px;border-radius:999px;color:rgba(255,255,255,.62);font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+nav.tabs button svg{width:22px;height:22px}
+nav.tabs button span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+nav.tabs button[aria-current="page"]{flex:2.6 1 0;color:#fff;justify-content:flex-start;padding:0 14px 0 0}
+nav.tabs button[aria-current="page"] svg{width:52px;height:52px;padding:14px;border-radius:50%;background:var(--grad);flex-shrink:0}
+nav.tabs button[aria-current="page"] span{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:nowrap}
+
+/* home hero */
+.hello{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.hello .hi{font-family:var(--display);font-size:19px;font-weight:300;color:var(--soft)}
+.hello h1{font-size:28px}
+.logo-dot{width:46px;height:46px;border-radius:15px;flex-shrink:0;box-shadow:var(--shadow);display:block}
+.hero-num{display:flex;align-items:center;gap:16px}
+.hero-num b{font-family:var(--display);font-size:92px;line-height:.9;font-weight:500;letter-spacing:-.04em;color:var(--navy)}
+.hero-num span{font-family:var(--display);font-size:20px;font-weight:300;line-height:1.3;color:var(--soft)}
+.hscroll{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:4px 20px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.hscroll::-webkit-scrollbar{display:none}
+.feature{background:var(--grad);color:#fff;border:0;border-radius:30px;padding:22px;position:relative;overflow:hidden;box-shadow:0 18px 40px -16px rgba(110,110,240,.75)}
+.feature::before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%)}
+.feature>*{position:relative}
+.feature h2{font-size:30px;font-weight:300;line-height:1.15;color:#fff}
+.feature .muted,.feature .list-row span:last-child{color:rgba(255,255,255,.82)}
+.feature .linkish,.feature .list-row{color:#fff}
+.feature .kcal{color:#fff;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:999px}
+.feature .tag{background:rgba(255,255,255,.25);color:#fff}
+.feature .btn-primary{background:#fff;color:var(--navy);box-shadow:none}
+.feature .btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
+.feature .rows{background:rgba(255,255,255,.14);border-radius:20px;padding:12px 14px}
+.arrow{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.list-row{padding:2px 0}
+
+/* week strip + calendar: striped days like the reference */
+.week div{background:#fff;border-radius:999px;padding:12px 0;box-shadow:0 4px 12px -8px rgba(60,64,140,.3)}
+.week .done{background:var(--grad);color:#fff}
+.week .today{outline:1.5px solid var(--accent);color:var(--text)}
+.cal .d{border-radius:50%;aspect-ratio:1;height:auto;max-height:44px;margin:0 auto;width:100%;max-width:44px}
+.cal .d.has{background:repeating-linear-gradient(135deg,#BFDDFB 0 3px,#E3EFFD 3px 7px);color:var(--navy);font-weight:600}
+.cal .d.is-today{outline:1.5px solid var(--accent)}
+.legend i[style*="--accent"]{background:repeating-linear-gradient(135deg,#BFDDFB 0 2px,#E3EFFD 2px 4px)!important}
+
+/* workout */
+.wo-head{background:rgba(238,240,251,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.timer{font-weight:500;color:var(--navy)}
+.bar i{background:var(--grad)}
+.ex-name{color:var(--text);font-size:19px;font-weight:500}
+.sets input{background:var(--surface2)}
+.tick{border-radius:50%;background:var(--surface2)}
+.tick.on{background:var(--grad);color:#fff}
+.chk{background:var(--surface2);border-radius:16px}
+.mcard{background:rgba(255,255,255,.85);border-radius:20px;box-shadow:var(--shadow)}
+.mcard.on .box,.chk[aria-pressed="true"] .cbox{background:var(--grad);border-color:transparent;color:#fff}
+.habit[aria-pressed="true"] .switch{background:var(--grad);border-color:transparent}
+.habit[aria-pressed="true"] .switch::after{background:#fff}
+.switch::after{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.hgrid i.y{background:var(--accent)}
+.sheet{background:#F5F6FD;border-top:0}
+.thumbs button,.ph{border-radius:20px}
+.ph{background:rgba(255,255,255,.7)}
+.wrap{padding-bottom:calc(120px + var(--safe-bottom))}
+@media (min-width:900px){
+  nav.tabs{top:16px;bottom:16px;left:16px;right:auto;width:230px;border-radius:32px;padding:24px 12px;flex-direction:column;gap:6px}
+  nav.tabs::before{color:#fff;font-weight:500}
+  nav.tabs button,nav.tabs button[aria-current="page"]{flex:0 0 auto;min-height:52px;padding:0 12px;justify-content:flex-start}
+  nav.tabs button span{position:static;width:auto;height:auto;overflow:visible;clip:auto}
+  nav.tabs button[aria-current="page"]{background:rgba(255,255,255,.08);padding-left:0}
+  .shell.with-nav{padding-left:262px}
+  .hscroll{margin:0;padding:4px 0 10px;flex-wrap:wrap}
+}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--safe-bottom));z-index:60;background:var(--text);color:var(--bg);padding:12px 16px;border-radius:12px;font-size:14px;font-weight:600;max-width:90vw}
+.toast{background:var(--navy);color:#fff;border-radius:999px;padding:12px 20px}
 .loading{display:flex;align-items:center;justify-content:center;min-height:70vh;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -816,7 +917,7 @@ function render() {
   if (S.view !== 'workout') {
     var tabs = [['today', 'Today', I.home], ['plan', 'Plan', I.plan], ['logs', 'Logs', I.logs], ['photos', 'Photos', I.photo], ['gym', 'My gym', I.gym]];
     nav = '<nav class="tabs" aria-label="Main">' + tabs.map(function (t) {
-      return '<button data-act="nav" data-view="' + t[0] + '"' + (S.view === t[0] ? ' aria-current="page"' : '') + '>' + t[2] + t[1] + '</button>';
+      return '<button data-act="nav" data-view="' + t[0] + '"' + (S.view === t[0] ? ' aria-current="page"' : '') + '>' + t[2] + '<span>' + t[1] + '</span></button>';
     }).join('') + '</nav>';
   }
   app.innerHTML = '<div class="shell' + (nav ? ' with-nav' : '') + '"><main class="wrap">' + views[S.view]() + '</main></div>' + nav;
@@ -847,8 +948,10 @@ function vToday() {
     strip += '<div class="' + (done ? 'done' : miss ? 'missed' : '') + (k === ymd(now) ? ' today' : '') + '" title="' + (done ? 'Trained' : miss ? 'Missed' : '') + '"><span>' + 'MTWTFSS'[i] + '</span><b>' + (miss ? '✕' : d.getDate()) + '</b></div>';
   }
   var wo = S.workout;
-  var head = '<div class="between"><div class="stack" style="gap:4px"><span class="muted small">' + h(now.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })) + '</span><h1>Let’s train</h1></div>' +
-    '<div class="stack" style="gap:2px;align-items:flex-end"><span class="big-num" style="color:var(--accent)">' + doneThisWeek + ' / 6</span><span class="tiny muted">this week</span></div></div>';
+  var hr = now.getHours(), hi = hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening';
+  var head = '<div class="hello"><div class="stack" style="gap:2px"><span class="hi">' + hi + ' · ' + h(now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' })) + '</span><h1>Ready to work out</h1></div>' +
+    '<img class="logo-dot" src="icon.svg" alt=""></div>' +
+    '<div class="hero-num"><b>' + doneThisWeek + '<small style="font-size:40px;color:var(--faint);font-weight:300">/6</small></b><span>workouts<br>done this week</span></div>';
   var right = '<div class="stack">' + goalCard() + '<div class="stack" style="gap:8px"><span class="section-title">This week' + (missedThisWeek ? ' · ' + missedThisWeek + ' missed' : '') + '</span><div class="week">' + strip + '</div></div>' + dailyCard() +
     '</div>';
 
@@ -856,17 +959,18 @@ function vToday() {
     return '<div class="stack">' + head + '<div class="cols"><div class="card stack"><span class="muted small">In progress</span><h2>' + h(wo.dayName) + '</h2><span class="small muted">Started ' + hm(new Date(wo.start)) + '</span><button class="btn btn-primary btn-block" data-act="nav" data-view="workout">Resume workout</button></div>' + right + '</div></div>';
   }
   var chips = DAYS.map(function (d) { return '<button class="pill" data-act="pickDay" data-key="' + d.key + '" aria-pressed="' + (d.key === key) + '">' + h(d.name) + '</button>'; }).join('');
+  var pills = '<div class="hscroll" role="group" aria-label="Pick a workout day">' + chips + '</div>';
   var setupHint = hasAnyEquipment() ? '' : '<div class="card stack" style="background:var(--surface2)"><b>Tell the app what your gym has</b><span class="small muted">Until then the plan uses its first choice for every exercise.</span><button class="btn btn-ghost btn-sm" data-act="nav" data-view="gym">Select machines</button></div>';
   var tk = ymd(now), tg = gymDoneKey(tk);
-  var doneToday = hasSession(tk) ? '<div class="card between" style="background:rgba(198,244,50,.10)"><b>Today’s workout is logged ✓</b></div>'
-    : tg ? '<div class="card between" style="background:rgba(198,244,50,.10)"><div class="stack" style="gap:2px"><b>Gym done today ✓</b><span class="tiny muted">' + h(DAY_BY_KEY[tg].name + ': ' + DAY_BY_KEY[tg].focus) + ', not logged</span></div><button class="btn btn-ghost btn-sm" style="min-height:44px" data-act="gymStatus" data-date="' + tk + '" data-v="none">Undo</button></div>' : '';
+  var doneToday = hasSession(tk) ? '<div class="card between" style="background:var(--tint)"><b>Today’s workout is logged ✓</b></div>'
+    : tg ? '<div class="card between" style="background:var(--tint)"><div class="stack" style="gap:2px"><b>Gym done today ✓</b><span class="tiny muted">' + h(DAY_BY_KEY[tg].name + ': ' + DAY_BY_KEY[tg].focus) + ', not logged</span></div><button class="btn btn-ghost btn-sm" style="min-height:44px" data-act="gymStatus" data-date="' + tk + '" data-v="none">Undo</button></div>' : '';
   var left = '<div class="stack">' + doneToday + setupHint +
-    '<div class="card stack"><div class="between"><span class="small muted">Next up · about 90 min</span><span class="kcal">≈ ' + dayKcal(day) + ' kcal</span></div>' +
-    '<h2>' + h(day.name) + ': ' + h(day.focus) + '</h2><div class="stack" style="gap:8px">' + dayRows(day) + '</div>' +
+    '<div class="feature stack"><div class="between"><div class="stack" style="gap:2px"><b style="font-size:15px">Next up</b><span class="tiny muted">About 90 min, fully customisable</span></div><span class="kcal">≈ ' + dayKcal(day) + ' kcal</span></div>' +
+    '<div class="between" style="align-items:flex-end"><h2>' + h(day.name) + ':<br>' + h(day.focus) + '</h2><button class="arrow" style="background:none;color:#fff" data-act="start" data-key="' + key + '" aria-label="Start ' + h(day.name) + '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></button></div>' +
+    '<div class="rows stack" style="gap:8px">' + dayRows(day) + '</div>' +
     '<button class="btn btn-primary btn-block" data-act="start" data-key="' + key + '">Start workout</button>' +
-    '<button class="btn btn-ghost btn-block" data-act="quickDone" data-key="' + key + '">Mark as done without logging</button></div>' +
-    '<div class="stack" style="gap:8px"><span class="section-title">Or pick another day</span><div class="chips">' + chips + '</div></div></div>';
-  return '<div class="stack">' + head + '<div class="cols">' + left + right + '</div></div>';
+    '<button class="btn btn-ghost btn-block" data-act="quickDone" data-key="' + key + '">Mark as done without logging</button></div></div>';
+  return '<div class="stack">' + head + pills + '<div class="cols">' + left + right + '</div></div>';
 }
 
 /* ---------- Daily check-in and sleep (any past date can be filled in) ---------- */
@@ -1060,7 +1164,7 @@ function vWorkout() {
     var rows = e.sets.map(function (s, si) {
       var p = prev[si];
       var kgPh = sug.kg || (p ? String(p.kg) : (bw ? 'BW' : 'kg'));
-      var bg = s.done ? 'background:rgba(198,244,50,.12)' : '';
+      var bg = s.done ? 'background:var(--tint)' : '';
       return '<span class="n">' + (si + 1) + '</span>' +
         '<span class="prev">' + (p ? h((p.kg || 'BW') + ' × ' + p.reps) : '—') + '</span>' +
         '<input inputmode="decimal" aria-label="' + h(EX[e.id][0]) + ' set ' + (si + 1) + ' kg" placeholder="' + h(kgPh) + '" value="' + h(s.kg) + '" data-act="field" data-ei="' + ei + '" data-si="' + si + '" data-f="kg" style="' + bg + '">' +
