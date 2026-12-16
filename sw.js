@@ -1,5 +1,5 @@
 // Keeps the app working without internet. Bump VERSION when you upload a new index.html.
-const VERSION = 'gym-v2';
+const VERSION = 'gym-v3';
 const FILES = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './icon.svg'];
 
 self.addEventListener('install', (e) => {
