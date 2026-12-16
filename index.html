@@ -949,10 +949,10 @@ var ILLU_SIMILAR = {incline_machine_press:1,incline_smith_press:1,machine_chest_
 var MACHINE_ILLU = {'Pec deck / rear delt fly':[111,112],'Shoulder press':[195,196],'Seated cable row':[143,144],'T-bar row':[77,79],'Preacher curl machine':[93,94],'Cable crossover (2 pulleys)':[127,128],'Single cable station':[19,20],'Rope, V-bar, straight bar':[51,52],'Hack squat':[125,126],'Lying leg curl':[179,180],'Seated leg curl':[181,182],'Dumbbells':[23,24],'Barbell + plates':[68,70],'EZ bar':[60,61],'Squat / power rack':[149,150],'Flat bench':[113,114],'Adjustable incline bench':[105,106],'Pull-up bar':[73,75],'Decline / ab bench':[7,8],'Roman chair / back extension':[11,12]};
 var ILLU_CREDIT = 'Drawing: Everkinetic / wger.de, CC BY-SA';
 function anim(pair, cls) {
-  if (!pair) return '<span class="anim none ' + (cls || '') + '" aria-hidden="true">' + I.gym + '</span>';
+  if (!pair || !(pair[0] > 0) || !(pair[1] > 0)) return '<span class="anim none ' + (cls || '') + '" aria-hidden="true">' + I.gym + '</span>';
   return '<span class="anim ' + (cls || '') + '" aria-hidden="true"><img alt="" loading="lazy" src="ex/' + pair[0] + '.png"><img alt="" class="b" loading="lazy" src="ex/' + pair[1] + '.png"></span>';
 }
-function exAnim(id, cls) { return anim(ILLU[id], cls); }
+function exAnim(id, cls) { return anim(Object.prototype.hasOwnProperty.call(ILLU, id) ? ILLU[id] : null, cls); }
 var SMALL_CHECK = I.check.replace('width="20" height="20"', 'width="14" height="14"');
 
 /* ------------------------------------------------------------------ *
@@ -1431,7 +1431,7 @@ function vGym() {
   var groups = EQUIPMENT.map(function (g) {
     return '<section class="stack" style="gap:10px"><span class="section-title">' + h(g[0]) + '</span><div class="mgrid">' +
       g[1].map(function (item) {
-        return '<div class="mcard' + (eq[item] ? ' on' : '') + '">' + anim(MACHINE_ILLU[item]) +
+        return '<div class="mcard' + (eq[item] ? ' on' : '') + '">' + anim(Object.prototype.hasOwnProperty.call(MACHINE_ILLU, item) ? MACHINE_ILLU[item] : null) +
           '<button class="mtoggle" data-act="equip" data-item="' + h(item) + '" aria-pressed="' + !!eq[item] + '"><span>' + h(item) + '</span><span class="box" aria-hidden="true">' + SMALL_CHECK + '</span></button></div>';
       }).join('') + '</div></section>';
   }).join('');
@@ -1538,7 +1538,7 @@ function sessionModal(id) {
     var el = document.getElementById('sessCardio'); if (!el || !rows.length) return;
     el.innerHTML = rows.map(function (r) { return '<div class="card list-row"><span style="color:var(--text)">' + h(r.kind === 'warmup' ? 'Warm-up' : 'Cardio') + ': ' + h(r.machine) + (r.machine === STRETCH_ONLY ? '' : ' (' + h(String(r.intensity).toLowerCase()) + ')') + '</span><span>' + h(r.minutes) + ' min · ≈' + h(r.kcal) + ' kcal</span></div>'; }).join('');
   }).catch(function () {});
-  if (s.photo_file_id) loadPhoto(s.photo_file_id).then(function (src) { var el = document.getElementById('sessPhoto'); if (el) el.innerHTML = '<div class="ph" style="aspect-ratio:3/4"><img alt="Progress photo from this workout" src="' + src + '"></div>'; });
+  if (s.photo_file_id) loadPhoto(s.photo_file_id).then(function (src) { var el = document.getElementById('sessPhoto'); if (el) el.innerHTML = '<div class="ph" style="aspect-ratio:3/4"><img alt="Progress photo from this workout" src="' + h(src) + '"></div>'; });
 }
 
 /* ------------------------------------------------------------------ *
@@ -1659,7 +1659,7 @@ function loadPhoto(id) {
 function loadPhotoImages() {
   document.querySelectorAll('[data-photo]').forEach(function (el) {
     var id = el.getAttribute('data-photo'); if (!id || el.querySelector('img')) return;
-    loadPhoto(id).then(function (src) { el.innerHTML = '<img alt="Progress photo" src="' + src + '">'; }).catch(function () { el.textContent = 'Not loaded'; });
+    loadPhoto(id).then(function (src) { el.innerHTML = '<img alt="Progress photo" src="' + h(src) + '">'; }).catch(function () { el.textContent = 'Not loaded'; });
   });
 }
 function addPhoto(file) {
@@ -1871,6 +1871,8 @@ function restoreBackup(file) {
     try { data = JSON.parse(r.result); } catch (e) { toast('That file isn’t a Gym Tracker backup'); return; }
     if (!data || data.app !== 'gym-tracker' || !data.db) { toast('That file isn’t a Gym Tracker backup'); return; }
     if (!confirm('Replace everything in the app with this backup from ' + String(data.saved || '').slice(0, 10) + '?')) return;
+    var okImg = /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+$/, fl = data.db.files;
+    if (fl && typeof fl === 'object') Object.keys(fl).forEach(function (k) { if (typeof fl[k] !== 'string' || !okImg.test(fl[k])) delete fl[k]; });
     DEMO._load(data.db); persistDB(true);
     S.workout = data.db.draft || null; S.photoCache = {};
     try { localStorage.removeItem('gt_workout'); } catch (e) {}
@@ -1884,23 +1886,35 @@ function importMerge(file) {
   var r = new FileReader();
   r.onload = function () {
     var data; try { data = JSON.parse(r.result); } catch (e) { toast('That file can’t be read'); return; }
-    var src = data && data.db; if (!src || !/^gym-tracker/.test(data.app || '')) { toast('That file isn’t a Gym Tracker file'); return; }
-    var db = DEMO._db(), have = {}, added = 0, days = 0;
+    var src = data && data.db; if (!src || (data.app !== 'gym-tracker' && data.app !== 'gym-tracker-import')) { toast('That file isn’t a Gym Tracker file'); return; }
+    if (!confirm('Add the workouts and check-ins from this file? Nothing already in the app is deleted.')) return;
+    var db = DEMO._db(), have = Object.create(null), added = 0, days = 0;
+    // Only plain dates, known fields and plain values are accepted from the file.
+    var okDate = function (k) { return typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k) && k >= '2015-01-01' && k <= ymd(new Date()); };
+    var clean = function (o, fields) { var r = {}; fields.forEach(function (f) { var v = o && o[f]; if (v != null && (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean')) r[f] = typeof v === 'string' ? v.slice(0, 500) : v; }); return r; };
+    var SESS_F = ['session_id', 'date', 'day_key', 'day_name', 'start_time', 'end_time', 'duration_min', 'sets_done', 'volume_kg', 'bodyweight_kg', 'notes', 'photo_file_id', 'kcal', 'water_ml', 'warm_stretches', 'cool_stretches'];
+    var SET_F = ['session_id', 'date', 'exercise_id', 'exercise', 'set_no', 'kg', 'reps'], CAR_F = ['session_id', 'date', 'kind', 'machine', 'intensity', 'minutes', 'kcal'];
+    var DAY_F = Object.keys(blankDaily('2000-01-01')), PH_F = ['date', 'pose', 'bodyweight_kg', 'session_id', 'file_id'];
+    var arr = function (a) { return Array.isArray(a) ? a.slice(0, 50000) : []; };
     db.Sessions.forEach(function (x) { have[x.session_id] = true; });
-    (src.Sessions || []).forEach(function (x) { if (!have[x.session_id]) { db.Sessions.push(x); have[x.session_id] = 'new'; added++; } });
-    (src.Sets || []).forEach(function (x) { if (have[x.session_id] === 'new') db.Sets.push(x); });
-    (src.Cardio || []).forEach(function (x) { if (have[x.session_id] === 'new') db.Cardio.push(x); });
+    arr(src.Sessions).forEach(function (x0) { var x = clean(x0, SESS_F); if (typeof x.session_id === 'string' && okDate(x.date) && !have[x.session_id]) { x.photo_file_id = ''; db.Sessions.push(x); have[x.session_id] = 'new'; added++; } });
+    arr(src.Sets).forEach(function (x0) { var x = clean(x0, SET_F); if (have[x.session_id] === 'new') db.Sets.push(x); });
+    arr(src.Cardio).forEach(function (x0) { var x = clean(x0, CAR_F); if (have[x.session_id] === 'new') db.Cardio.push(x); });
     db.Sessions.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
-    Object.keys(src.daily || {}).forEach(function (k) {
-      var cur = db.daily[k], inc = src.daily[k];
-      if (!cur) { db.daily[k] = inc; days++; return; }
-      Object.keys(inc).forEach(function (f) { if ((cur[f] === '' || cur[f] == null || cur[f] === 'FALSE') && inc[f] !== '' && inc[f] != null) cur[f] = inc[f]; });
-      if (isTrue(cur.missed) && (inc.gym_done || isTrue(inc.protein) || inc.weight_kg)) { /* keep: missed is ignored when a workout exists */ }
+    var sd = src.daily && typeof src.daily === 'object' ? src.daily : {};
+    Object.keys(sd).forEach(function (k) {
+      if (!okDate(k)) return;
+      var inc = clean(sd[k], DAY_F); inc.date = k;
+      if (!Object.prototype.hasOwnProperty.call(db.daily, k)) { db.daily[k] = Object.assign(blankDaily(k), inc); days++; return; }
+      var cur = db.daily[k];
+      DAY_F.forEach(function (f) { if ((cur[f] === '' || cur[f] == null || cur[f] === 'FALSE') && inc[f] !== '' && inc[f] != null) cur[f] = inc[f]; });
     });
-    var ph = {}; db.Photos.forEach(function (x) { ph[x.file_id] = true; });
-    (src.Photos || []).forEach(function (x) { if (!ph[x.file_id]) { db.Photos.push(x); if (src.files && src.files[x.file_id]) db.files[x.file_id] = src.files[x.file_id]; } });
-    if (!Object.keys(db.equipment || {}).length && src.equipment) db.equipment = src.equipment;
-    if (!db.settings && src.settings) db.settings = src.settings;
+    var ph = Object.create(null); db.Photos.forEach(function (x) { ph[x.file_id] = true; });
+    var okImg = /^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+$/;
+    arr(src.Photos).forEach(function (x0) {
+      var x = clean(x0, PH_F), f = src.files && Object.prototype.hasOwnProperty.call(src.files, x.file_id) ? src.files[x.file_id] : null;
+      if (typeof x.file_id === 'string' && /^F\d+$/.test(x.file_id) && !ph[x.file_id] && typeof f === 'string' && okImg.test(f)) { db.Photos.push(x); db.files[x.file_id] = f; }
+    });
     var gaps = markGaps();
     persistDB(true);
     toast('Imported ' + added + ' workouts and ' + days + ' days' + (gaps ? ', ' + gaps + ' empty days marked missed' : ''));
@@ -1912,9 +1926,11 @@ function importMerge(file) {
 function markGaps() {
   if (IS_GAS) return 0;
   var db = DEMO._db(), trained = {}, first = null, today = ymd(new Date()), n = 0;
-  db.Sessions.forEach(function (x) { trained[x.date] = true; if (!first || x.date < first) first = x.date; });
-  Object.keys(db.daily).forEach(function (k) { var r = db.daily[k]; if (r.gym_done) trained[k] = true; if (!first || k < first) first = k; });
+  var ok = function (k) { return typeof k === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(k) && k < today; };
+  db.Sessions.forEach(function (x) { if (!ok(x.date)) return; trained[x.date] = true; if (!first || x.date < first) first = x.date; });
+  Object.keys(db.daily).forEach(function (k) { if (!ok(k)) return; var r = db.daily[k]; if (r && r.gym_done) trained[k] = true; if (!first || k < first) first = k; });
   if (!first) return 0;
+  var floor = addDays(today, -730); if (first < floor) first = floor;
   for (var k = first; k < today; k = addDays(k, 1)) {
     var p = k.split('-'); if (new Date(+p[0], +p[1] - 1, +p[2]).getDay() === 0 || trained[k]) continue;
     var r = db.daily[k];
