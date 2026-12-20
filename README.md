@@ -8,7 +8,7 @@ It needs a free web address once, so Safari can install it. GitHub Pages gives y
 
 1. Make a free account at **github.com**.
 2. Top right **+** › **New repository**. Name: `gym`. Choose **Public**. Click **Create repository**.
-3. Click **uploading an existing file**. Drag in everything from this folder: `index.html`, `sw.js`, `manifest.json`, `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png` and the `ex` folder (exercise drawings). Click **Commit changes**.
+3. Click **uploading an existing file**. Drag in everything from this folder: `index.html`, `sw.js`, `manifest.json`, `icon.svg`, `icon-180.png`, `icon-192.png`, `icon-512.png`. Click **Commit changes**.
 4. Go to **Settings** › **Pages**. Under Branch choose **main** and **/ (root)**, then **Save**.
 5. Wait 1–2 minutes and refresh. The page shows your address, like `https://yourname.github.io/gym/`.
 
@@ -31,6 +31,3 @@ The icon app keeps its own data, separate from the Safari tab. Always open it fr
 
 Upload the new `index.html` to the same GitHub repository (Add file › Upload files). In `sw.js`, raise the version (`gym-v3` to `gym-v4` and so on). Then close the app fully and open it twice. Your data stays.
 
-## Credits
-
-Exercise drawings: Everkinetic and wger.de contributors, CC BY-SA 3.0, via [wger.de](https://wger.de).

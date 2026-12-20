@@ -225,11 +225,11 @@ input[type=time]::-webkit-date-and-time-value,input[type=date]::-webkit-date-and
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 8px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
 
 /* bottom nav with the lime workout button in the middle */
-nav.tabs{left:12px;right:12px;bottom:calc(8px + var(--safe-bottom));background:#151517;border:1px solid var(--line);border-radius:26px;padding:6px 4px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:end;box-shadow:0 -10px 30px rgba(0,0,0,.55)}
-nav.tabs button{color:var(--muted);font-size:10.5px;gap:4px;min-height:54px}
+nav.tabs{left:12px;right:12px;bottom:calc(8px + var(--safe-bottom));background:#151517;border:1px solid var(--line);border-radius:26px;padding:6px 4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:end;justify-items:center;box-shadow:0 -10px 30px rgba(0,0,0,.55)}
+nav.tabs button{color:var(--muted);font-size:11px;gap:4px;min-height:54px;width:100%}
 nav.tabs button svg{width:22px;height:22px}
 nav.tabs button[aria-current="page"]{color:var(--accent)}
-nav.tabs .fab{position:relative;align-self:start;margin:-26px auto 0;width:60px;height:60px;min-height:60px;border-radius:50%;background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 6px #0A0A0B,0 8px 24px rgba(212,243,74,.35);padding:0}
+nav.tabs .fab{position:relative;align-self:start;justify-self:center;margin:-26px 0 0;width:60px;height:60px;min-height:60px;border-radius:50%;background:var(--accent);color:var(--accent-ink);box-shadow:0 0 0 6px #0A0A0B,0 8px 24px rgba(212,243,74,.35);padding:0}
 nav.tabs .fab svg{width:27px;height:27px}
 nav.tabs .fab .dot{position:absolute;top:3px;right:3px;width:13px;height:13px;border:2px solid #0A0A0B}
 
@@ -241,6 +241,11 @@ nav.tabs .fab .dot{position:absolute;top:3px;right:3px;width:13px;height:13px;bo
 .hello .grow{flex:1;min-width:0}
 .hscroll{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:2px 20px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .hscroll::-webkit-scrollbar{display:none}
+.seg{display:flex;gap:6px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;align-self:flex-start}
+.seg button{border:0;background:none;color:var(--muted);min-height:38px;padding:0 18px;border-radius:999px;font-weight:600}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.mins{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.mins input{width:84px;text-align:center}
 .grade{background:var(--accent);color:var(--accent-ink);border-radius:24px;padding:20px;display:flex;align-items:center;gap:14px}
 .grade h2{color:var(--accent-ink);font-size:23px}
 .grade p{margin:6px 0 0;font-size:14px;line-height:1.45;color:rgba(10,10,11,.7)}
@@ -258,7 +263,7 @@ nav.tabs .fab .dot{position:absolute;top:3px;right:3px;width:13px;height:13px;bo
 .focus>*:not(.art){position:relative;z-index:1}
 .focus h2{font-size:26px;line-height:1.15;max-width:62%}
 .focus .art{position:absolute;right:0;bottom:0;width:50%;height:100%;background:transparent;border-radius:0}
-.focus .art img{inset:10% 4% 4% 4%;width:92%;height:86%}
+.focus .art svg{inset:4%;width:92%;height:92%}
 .meta{display:flex;gap:14px;font-size:13px;color:var(--soft);flex-wrap:wrap;max-width:62%}
 .go{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;min-height:44px;padding:0 18px;font-weight:600;font-size:15px}
 
@@ -274,8 +279,7 @@ nav.tabs .fab .dot{position:absolute;top:3px;right:3px;width:13px;height:13px;bo
 
 /* animated exercise drawings (two frames, flips like a GIF) */
 .anim{position:relative;flex-shrink:0;width:64px;height:64px;border-radius:14px;background:#202124;overflow:hidden;display:block}
-.anim img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:invert(1);mix-blend-mode:screen;opacity:.92}
-.anim img.b{opacity:0;animation:flip 1.8s infinite}
+.anim svg{position:absolute;inset:3%;width:94%;height:94%}
 @keyframes flip{0%,42%{opacity:0}50%,92%{opacity:.92}100%{opacity:0}}
 .anim.lg{width:100%;height:auto;aspect-ratio:4/3;border-radius:20px}
 .anim.none{display:flex;align-items:center;justify-content:center;color:var(--faint)}
@@ -316,7 +320,7 @@ nav.tabs .fab .dot{position:absolute;top:3px;right:3px;width:13px;height:13px;bo
 .habit[aria-pressed="true"] .switch::after{background:var(--accent-ink)}
 .sheet{background:#111113;border-top:1px solid var(--line)}
 .wrap{padding-bottom:calc(130px + var(--safe-bottom))}
-@media (prefers-reduced-motion:reduce){.anim img.b{animation:none}.dot{animation:none}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
 @media (min-width:900px){
   nav.tabs{top:16px;bottom:16px;left:16px;right:auto;width:230px;border-radius:28px;padding:24px 12px;display:flex;flex-direction:column;align-items:stretch;gap:6px}
   nav.tabs button{flex-direction:row;justify-content:flex-start;font-size:15px;padding:0 12px}
@@ -928,7 +932,7 @@ function settingsCard() {
  *  Icons
  * ------------------------------------------------------------------ */
 var I = {
-  flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c.6 3.2 4.8 5.4 4.8 10.2A4.8 4.8 0 0 1 7.2 13.2c0-2.3 1.2-3.9 2.5-4.9.2 1.7 1 2.8 2 2.9-.4-2.9-.3-5.6.3-8.2z"/><path d="M12 21a2.2 2.2 0 0 1-2.2-2.2c0-1.4 1.3-2.3 2.2-3.6.9 1.3 2.2 2.2 2.2 3.6A2.2 2.2 0 0 1 12 21z"/></svg>',
+  flame: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
   clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>',
   moon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>',
   home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
@@ -942,17 +946,311 @@ var I = {
   play: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>'
 };
 
-/* Animated drawings: two line-art frames per exercise (start and end position) that flip like a GIF.
-   Drawings by Everkinetic and wger.de contributors, CC BY-SA, via wger.de. */
-var ILLU = {incline_db_press:[105,106],incline_machine_press:[129,130],incline_smith_press:[129,130],machine_chest_press:[68,70],flat_db_press:[113,114],bench_press:[68,70],pec_deck:[111,112],cable_fly:[127,128],low_high_cable_fly:[119,120],seated_db_shoulder_press:[173,174],machine_shoulder_press:[195,196],smith_shoulder_press:[171,172],ohp:[171,172],arnold_press:[173,174],cable_lateral:[177,178],db_lateral:[177,178],machine_lateral:[177,178],bench_dips:[35,36],skull_crusher:[60,61],close_grip_bench:[15,16],lat_pulldown:[73,75],assisted_pullup:[73,75],pullup:[73,75],chin_up:[73,75],close_grip_pulldown:[73,75],seated_cable_row:[143,144],single_arm_cable_row:[143,144],db_row:[84,90],barbell_row:[84,90],incline_db_row:[84,90],chest_supported_row:[77,79],tbar_row:[77,79],ez_curl:[27,28],barbell_curl:[27,28],db_curl:[23,24],incline_db_curl:[23,24],concentration_curl:[23,24],hammer_curl:[47,48],rope_hammer_curl:[51,52],cable_curl:[19,20],preacher_machine:[93,94],reverse_curl:[27,28],db_shrug:[39,40],barbell_shrug:[43,44],hack_squat:[125,126],smith_squat:[149,150],back_squat:[149,150],front_squat:[149,150],goblet_squat:[149,150],leg_press:[125,126],leg_press_high:[125,126],bulgarian_split_squat:[121,122],walking_lunge:[121,122],lying_leg_curl:[179,180],seated_leg_curl:[181,182],db_rdl:[145,146],rdl_barbell:[145,146],deadlift:[145,146],crunch:[3,4],decline_crunch:[7,8],reverse_crunch:[139,140],lying_leg_raise:[139,140],back_extension:[11,12]};
-var ILLU_SIMILAR = {incline_machine_press:1,incline_smith_press:1,machine_chest_press:1,smith_shoulder_press:1,ohp:1,arnold_press:1,cable_lateral:1,machine_lateral:1,lat_pulldown:1,assisted_pullup:1,pullup:1,close_grip_pulldown:1,single_arm_cable_row:1,db_row:1,incline_db_row:1,chest_supported_row:1,ez_curl:1,incline_db_curl:1,concentration_curl:1,reverse_curl:1,smith_squat:1,back_squat:1,goblet_squat:1,leg_press:1,leg_press_high:1,bulgarian_split_squat:1,db_rdl:1,rdl_barbell:1,reverse_crunch:1};
-var MACHINE_ILLU = {'Pec deck / rear delt fly':[111,112],'Shoulder press':[195,196],'Seated cable row':[143,144],'T-bar row':[77,79],'Preacher curl machine':[93,94],'Cable crossover (2 pulleys)':[127,128],'Single cable station':[19,20],'Rope, V-bar, straight bar':[51,52],'Hack squat':[125,126],'Lying leg curl':[179,180],'Seated leg curl':[181,182],'Dumbbells':[23,24],'Barbell + plates':[68,70],'EZ bar':[60,61],'Squat / power rack':[149,150],'Flat bench':[113,114],'Adjustable incline bench':[105,106],'Pull-up bar':[73,75],'Decline / ab bench':[7,8],'Roman chair / back extension':[11,12]};
-var ILLU_CREDIT = 'Drawing: Everkinetic / wger.de, CC BY-SA';
-function anim(pair, cls) {
-  if (!pair || !(pair[0] > 0) || !(pair[1] > 0)) return '<span class="anim none ' + (cls || '') + '" aria-hidden="true">' + I.gym + '</span>';
-  return '<span class="anim ' + (cls || '') + '" aria-hidden="true"><img alt="" loading="lazy" src="ex/' + pair[0] + '.png"><img alt="" class="b" loading="lazy" src="ex/' + pair[1] + '.png"></span>';
+/* ---------- Cartoon exercise animations (drawn in code, no image files) ----------
+   A simple side-view or front-view figure. Each exercise gives two poses (start A, end B)
+   and the figure eases A -> B -> A on a loop using SVG <animate>, so nothing runs in JS. */
+var RIG = (function () {
+  var L = { torso: 27, neck: 3, head: 6.3, ua: 14, fa: 13, th: 18, sh: 17, ft: 6 };
+  var BODY = '#D4F34A', FAR = '#7F9431', EQ = '#C9CBD3', PLATE = '#34353B', PROP = '#4C4D55', PROPF = '#26272C';
+  var FLOOR = 89, N = 14, DUR = 2.6;
+  function dir(a) { a = a * Math.PI / 180; return [Math.sin(a), Math.cos(a)]; }
+  function add(p, a, l) { var v = dir(a); return [p[0] + v[0] * l, p[1] + v[1] * l]; }
+  function ik(r, t, a, b, s) {
+    var dx = t[0] - r[0], dy = t[1] - r[1], d = Math.sqrt(dx * dx + dy * dy) || 0.001;
+    if (d > a + b - 0.05) { d = a + b - 0.05; }
+    var ux = dx / Math.sqrt(dx * dx + dy * dy || 1), uy = dy / Math.sqrt(dx * dx + dy * dy || 1);
+    var cos = (a * a + d * d - b * b) / (2 * a * d); cos = Math.max(-1, Math.min(1, cos));
+    var al = Math.acos(cos) * (s || 1);
+    var ex = r[0] + a * (ux * Math.cos(al) - uy * Math.sin(al)), ey = r[1] + a * (ux * Math.sin(al) + uy * Math.cos(al));
+    var e = [ex, ey], ang = Math.atan2(t[0] - ex, t[1] - ey), w = [ex + Math.sin(ang) * b, ey + Math.cos(ang) * b];
+    return [e, w];
+  }
+  function lerp(A, B, k) {
+    var o = {}, keys = {};
+    Object.keys(A).forEach(function (x) { keys[x] = 1; }); Object.keys(B).forEach(function (x) { keys[x] = 1; });
+    Object.keys(keys).forEach(function (x) {
+      var a = A[x] !== undefined ? A[x] : B[x], b = B[x] !== undefined ? B[x] : A[x];
+      if (typeof a === 'number') o[x] = a + (b - a) * k;
+      else if (Array.isArray(a)) o[x] = a.map(function (v, i) { return v + (b[i] - v) * k; });
+      else o[x] = k < 0.5 ? a : b;
+    });
+    return o;
+  }
+  function f(n) { return (Math.round(n * 10) / 10).toString(); }
+  function line(pts) { return 'M' + pts.map(function (p) { return f(p[0]) + ' ' + f(p[1]); }).join(' L'); }
+  function circ(c, r) { return 'M' + f(c[0] - r) + ' ' + f(c[1]) + ' a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0'; }
+  function arm(S, P, sfx, mirror) {
+    var ua = P['ua' + sfx], fa = P['fa' + sfx], hand = P['hand' + sfx], rel = P['rel' + sfx], m = mirror ? -1 : 1;
+    if (ua === undefined && !hand && !rel) { ua = P.ua; fa = P.fa; hand = P.hand; rel = P.rel; }
+    if (rel) hand = [S[0] + rel[0] * m, S[1] + rel[1]];
+    if (hand) {
+      var h2 = mirror && !rel ? [2 * P.cx - hand[0], hand[1]] : hand;
+      var r = ik(S, h2, L.ua * (P.us || 1), L.fa, (P['eb' + sfx] || P.eb || 1) * m);
+      return [S, r[0], r[1]];
+    }
+    var E = add(S, ua * m, L.ua * (P['us' + sfx] || P.us || 1)), W = add(E, fa * m, L.fa * (P['fs' + sfx] || P.fs || 1));
+    return [S, E, W];
+  }
+  function leg(H, P, sfx, mirror) {
+    var th = P['th' + sfx], sh = P['sh' + sfx], foot = P['foot' + sfx], m = mirror ? -1 : 1, K, A;
+    if (th === undefined && !foot) { th = P.th; sh = P.sh; foot = P.foot; }
+    if (foot) {
+      var f2 = mirror ? [2 * P.cx - foot[0], foot[1]] : foot;
+      var r = ik(H, f2, L.th, L.sh, (P['kb' + sfx] || P.kb || -1) * m); K = r[0]; A = r[1];
+    } else { K = add(H, th * m, L.th * (P['ts' + sfx] || 1)); A = add(K, sh * m, L.sh * (P['ss' + sfx] || 1)); }
+    var ft = P['ft' + sfx] !== undefined ? P['ft' + sfx] : (P.ft !== undefined ? P.ft : 90);
+    var T = add(A, ft * m, L.ft * (P.front ? 0.5 : 1));
+    return [H, K, A, T];
+  }
+  // One frame -> list of [kind, d]; kind picks the colour/stroke. Order is fixed per exercise.
+  function frame(sp, P) {
+    var out = [], front = sp.view === 'front';
+    P.cx = P.hx; P.front = front;
+    var H = [P.hx, P.hy], S = add(H, P.t, L.torso * (P.tl || 1));
+    if (front) {
+      var sy = P.sy || 0, Sr = [S[0] + 7.5, S[1] + sy], Sl = [S[0] - 7.5, S[1] + sy], Hr = [H[0] + 4.5, H[1]], Hl = [H[0] - 4.5, H[1]];
+      var ar = arm(Sr, P, '', false), al = arm(Sl, P, '2', true);
+      if (P.ua2 === undefined && !P.hand2 && !P.rel2) al = arm(Sl, P, '', true);
+      var lr = leg(Hr, P, '', false), ll = leg(Hl, P, '2', true);
+      if (P.th2 === undefined && !P.foot2) ll = leg(Hl, P, '', true);
+      var hc = add(S, P.t, L.neck + L.head);
+      equip(sp, P, out, ar[2], al[2], 'back', true, lr, ll, S, H);
+      out.push(['limb', line(ll)], ['limb', line(lr)]);
+      out.push(['torso', line([[(Hl[0] + Hr[0]) / 2, H[1]], [S[0], S[1] + sy / 2]])]);
+      out.push(['limb', line([Hl, Hr])], ['limb', line([Sl, Sr])]);
+      out.push(['head', circ(hc, L.head)]);
+      out.push(['limb', line(al)], ['limb', line(ar)]);
+      equip(sp, P, out, ar[2], al[2], 'front', true, lr, ll, S, H);
+      return out;
+    }
+    var off = [-1.6, -0.8], S2 = [S[0] + off[0], S[1] + off[1]], H2 = [H[0] + off[0], H[1] + off[1]];
+    var a1 = arm(S, P, '', false), a2 = arm(S2, P, '2', false), l1 = leg(H, P, '', false), l2 = leg(H2, P, '2', false);
+    var head = add(S, P.t + (P.ht || 0), L.neck + L.head);
+    equip(sp, P, out, a1[2], a2[2], 'back', false, l1, l2, S, H);
+    out.push(['far', line(l2)], ['far', line(a2)]);
+    equip(sp, P, out, a1[2], a2[2], 'mid', false, l1, l2, S, H);
+    out.push(['torso', line([H, S])], ['head', circ(head, L.head)], ['limb', line(l1)], ['limb', line(a1)]);
+    equip(sp, P, out, a1[2], a2[2], 'front', false, l1, l2, S, H);
+    return out;
+  }
+  function equip(sp, P, out, W, W2, layer, front, l1, l2, S, H) {
+    (sp.eq || []).forEach(function (e) {
+      var type = e.type || e, lay = e.layer || (type === 'bar' || type === 'ez' ? 'mid' : type === 'cable' || type === 'lever' ? 'back' : 'front');
+      if (front && lay === 'mid') lay = 'back';
+      if (lay !== layer) return;
+      var at = e.at === 'ankle' ? l1[2] : e.at === 'knee' ? l1[1] : e.at === 'hip' ? H : e.at === 'shoulder' ? S : e.at === 'mid' ? [(W[0] + W2[0]) / 2, (W[1] + W2[1]) / 2] : W;
+      if (front) {
+        if (type === 'db') { [W, W2].forEach(function (w) { out.push(['eqline', line([[w[0] - 5, w[1]], [w[0] + 5, w[1]]])], ['plate', line([[w[0] - 5, w[1] - 3], [w[0] - 5, w[1] + 3]]) + ' ' + line([[w[0] + 5, w[1] - 3], [w[0] + 5, w[1] + 3]])]); }); }
+        else if (type === 'bar') { var y = (W[1] + W2[1]) / 2, x1 = Math.min(W[0], W2[0]) - 13, x2 = Math.max(W[0], W2[0]) + 13; out.push(['eqline', line([[x1, y], [x2, y]])], ['plate', line([[x1 + 2, y - 6], [x1 + 2, y + 6]]) + ' ' + line([[x2 - 2, y - 6], [x2 - 2, y + 6]])]); }
+        else if (type === 'cable') { var an = e.anchor; out.push(['cable', line([an, W]) + ' ' + line([[2 * P.cx - an[0], an[1]], W2])]); }
+        else if (type === 'cable1') { out.push(['cable', line([e.anchor, at])]); }
+        else if (type === 'pad') { if (e.at === 'knee') out.push(['pad', circ([l1[1][0] + 3, l1[1][1]], 2.8)], ['pad', circ([l2[1][0] - 3, l2[1][1]], 2.8)]); else out.push(['pad', circ(W, 3)]); }
+        else if (type === 'handle') { out.push(['eqline', circ(W, 1.8)], ['eqline', circ(W2, 1.8)]); }
+        else if (type === 'hbar') { var yy = (W[1] + W2[1]) / 2; out.push(['eqline', line([[Math.min(W[0], W2[0]) - 6, yy], [Math.max(W[0], W2[0]) + 6, yy]])]); if (e.anchor) out.push(['cable', line([[P.cx, yy], e.anchor])]); }
+        return;
+      }
+      if (type === 'db') { out.push(['plate', circ(W2, 3.6)], ['plate', circ(W, 3.8)]); }
+      else if (type === 'db1') { out.push(['plate', circ(W, 3.8)]); }
+      else if (type === 'cable1') { out.push(['cable', line([e.anchor, at])]); }
+      else if (type === 'plat') { var A0 = l1[2]; out.push(['eqline', line([[A0[0] - 7, A0[1] - 7], [A0[0] + 7, A0[1] + 7]])]); }
+      else if (type === 'bar') { out.push(['plate', circ(at, 9.5)], ['eqline', circ(at, 1.6)]); }
+      else if (type === 'ez') { out.push(['plate', circ(at, 6.5)], ['eqline', circ(at, 1.4)]); }
+      else if (type === 'kb') { out.push(['plate', circ([at[0], at[1] + 4], 4.5)]); }
+      else if (type === 'wheel') { out.push(['plate', circ([at[0], at[1] + 3], 5)]); }
+      else if (type === 'handle') { out.push(['eqline', circ(at, 1.8)]); }
+      else if (type === 'cable') { out.push(['cable', line([e.anchor, at])], ['eqline', circ(at, 1.6)]); }
+      else if (type === 'rope') { out.push(['cable', line([e.anchor, at])], ['eqline', line([[at[0] - 2, at[1] + 1], [at[0] + 2, at[1] + 1]])]); }
+      else if (type === 'lever') { out.push(['eqline', line([e.pivot, at])], ['pad', circ(at, e.r || 2.6)]); }
+    });
+  }
+  function ease(p) { return 0.5 - 0.5 * Math.cos(2 * Math.PI * p); }
+  var CLS = {
+    limb: 'fill="none" stroke="' + BODY + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"',
+    far: 'fill="none" stroke="' + FAR + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"',
+    torso: 'fill="none" stroke="' + BODY + '" stroke-width="10" stroke-linecap="round"',
+    head: 'fill="' + BODY + '"',
+    plate: 'fill="' + PLATE + '" stroke="' + EQ + '" stroke-width="2"',
+    eqline: 'fill="none" stroke="' + EQ + '" stroke-width="2.4" stroke-linecap="round"',
+    cable: 'fill="none" stroke="' + EQ + '" stroke-width="1" stroke-dasharray="2 1.5" opacity=".8"',
+    pad: 'fill="' + PLATE + '" stroke="' + EQ + '" stroke-width="1.6"'
+  };
+  var cache = {};
+  function svg(id, sp) {
+    if (cache[id]) return cache[id];
+    var frames = [];
+    for (var i = 0; i <= N; i++) frames.push(frame(sp, lerp(sp.A, sp.B, ease(i / N))));
+    var dur = (sp.dur || DUR) + 's', body = '';
+    frames[0].forEach(function (s0, j) {
+      var vals = frames.map(function (fr) { return fr[j][1]; });
+      var still = vals.every(function (v) { return v === vals[0]; });
+      body += '<path ' + CLS[s0[0]] + ' d="' + vals[0] + '">' + (still ? '' : '<animate attributeName="d" dur="' + dur + '" repeatCount="indefinite" values="' + vals.join(';') + '"/>') + '</path>';
+    });
+    var floor = sp.floor === false ? '' : '<path d="M4 ' + (FLOOR + 1.5) + ' H96" stroke="' + PROP + '" stroke-width="1.5" stroke-linecap="round"/>';
+    var inner = floor + (sp.props || '') + body;
+    if (sp.tf) inner = '<g transform="' + sp.tf + '">' + inner + '</g>';
+    return (cache[id] = '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">' + inner + '</svg>');
+  }
+  return { svg: svg, L: L, FLOOR: FLOOR, PROP: PROP, PROPF: PROPF };
+})();
+var MOVES = (function () {
+  var P = '#4C4D55', PF = '#26272C';
+  function o(a, b) { var r = {}; [a, b].forEach(function (x) { for (var k in x) r[k] = x[k]; }); return r; }
+  function bench(x1, x2, top) { return '<path d="M' + x1 + ' ' + top + 'H' + x2 + 'v4H' + x1 + 'z" fill="' + PF + '" stroke="' + P + '" stroke-width="1.5"/><path d="M' + (x1 + 5) + ' ' + (top + 4) + 'V90M' + (x2 - 5) + ' ' + (top + 4) + 'V90" stroke="' + P + '" stroke-width="2.5"/>'; }
+  function pad(x1, y1, x2, y2, w) { return '<path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + P + '" stroke-width="' + ((w || 5) + 2) + '" stroke-linecap="round"/><path d="M' + x1 + ' ' + y1 + 'L' + x2 + ' ' + y2 + '" stroke="' + PF + '" stroke-width="' + (w || 5) + '" stroke-linecap="round"/>'; }
+  function post(x, y1, y2) { return '<path d="M' + x + ' ' + y1 + 'V' + y2 + '" stroke="' + P + '" stroke-width="3" stroke-linecap="round"/>'; }
+  function pulley(x, y) { return '<circle cx="' + x + '" cy="' + y + '" r="2.6" fill="' + PF + '" stroke="' + P + '" stroke-width="1.5"/>'; }
+  function tower(x, y) { return post(x + 3, 4, 90) + pulley(x, y); }
+  function hbar(x1, x2, y) { return '<path d="M' + x1 + ' ' + y + 'H' + x2 + '" stroke="' + P + '" stroke-width="3" stroke-linecap="round"/>'; }
+  function seat(x, y, back) { return pad(x - 10, y, x + 10, y, 5) + post(x, y + 3, 90) + (back ? pad(x - 9, y - 4, x - 9 - back[0], y - 4 - back[1], 5) : ''); }
+  function lineBody(S, F) { var dx = F[0] - S[0], dy = F[1] - S[1], d = Math.sqrt(dx * dx + dy * dy), H = [S[0] + dx / d * 27, S[1] + dy / d * 27]; return { hx: H[0], hy: H[1], t: Math.atan2(S[0] - H[0], S[1] - H[1]) * 180 / Math.PI, foot: F }; }
+  var STAND = { hx: 50, hy: 52, t: 180, foot: [51, 86.5], kb: -1, ua: 2, fa: 2 };
+  var FSTAND = { hx: 50, hy: 52, t: 180, th: 4, sh: 1, ua: 6, fa: 4 };
+  var FSEAT = { hx: 50, hy: 70, t: 180, th: 14, ts: 0.4, sh: 3 };
+  var SEAT = { hx: 40, hy: 70, t: 180, foot: [60, 86.5], kb: -1 };
+  var LIE = { hx: 66, hy: 57, t: -90, foot: [79, 86.5], kb: -1 };
+  var UP = 'translate(9 15) scale(.82)';
+  function lyingPress(eq, inc, smith) {
+    var d = -(inc || 0), base = inc ? { hx: 64, hy: 60, t: -90 + d, foot: [80, 86.5], kb: -1 } : LIE;
+    var props = inc ? pad(61.5, 64.5, 34, 48.5, 5) + seat(68, 66) : bench(28, 74, 62);
+    if (smith) props += post(inc ? 50 : 44, 6, 90) + hbar(40, 60, 6);
+    return { eq: [eq], props: props, A: o(base, { ua: 50 + d, fa: 180 + d }), B: o(base, { ua: 180 + d, fa: 180 + d }) };
+  }
+  function curl(eq, anchor) { return { eq: [anchor ? { type: eq, anchor: anchor } : eq], props: anchor ? tower(anchor[0], anchor[1]) : '', A: o(STAND, { ua: 4, fa: 6 }), B: o(STAND, { ua: 8, fa: 165 }) }; }
+  function squat(eq, rel, tB, props) {
+    var A = o(STAND, { hx: 48, foot: [52, 86.5], t: 178, rel: rel, eb: -1 }), B = o(A, { hx: 36, hy: 68, t: tB });
+    return { eq: eq, props: props || '', A: A, B: B };
+  }
+  function frontPress(eq, props, seated) {
+    var b = seated ? FSEAT : FSTAND;
+    return { view: 'front', eq: [eq], props: props || '', tf: seated ? '' : UP, A: o(b, { ua: 95, fa: 180 }), B: o(b, { ua: 165, fa: 178 }) };
+  }
+  var M = {};
+  // ---- chest
+  M.bench_press = lyingPress('bar'); M.flat_db_press = lyingPress('db'); M.smith_bench = lyingPress('bar', 0, 1); M.close_grip_bench = lyingPress('bar');
+  M.incline_db_press = lyingPress('db', 30); M.incline_bench_press = lyingPress('bar', 30); M.incline_smith_press = lyingPress('bar', 30, 1);
+  M.db_fly = { eq: ['db'], props: bench(28, 74, 62), A: o(LIE, { ua: 175, fa: 185 }), B: o(LIE, { ua: 178, fa: 182, us: 0.35, fs: 0.35 }) };
+  M.machine_chest_press = { eq: [{ type: 'lever', pivot: [30, 18] }], props: seat(40, 75, [2, 30]), A: o(SEAT, { hand: [50, 48], eb: 1 }), B: o(SEAT, { hand: [67, 45], eb: 1 }) };
+  M.incline_machine_press = { eq: [{ type: 'lever', pivot: [28, 30] }], props: seat(40, 75, [2, 30]), A: o(SEAT, { hand: [49, 41], eb: 1 }), B: o(SEAT, { hand: [62, 23], eb: 1 }) };
+  M.pec_deck = { view: 'front', eq: ['handle'], props: pad(38, 40, 62, 40, 20).replace(/stroke-width="22"/, 'stroke-width="0"') + seat(50, 75), A: o(FSEAT, { ua: 90, fa: 178 }), B: o(FSEAT, { ua: 60, us: 0.45, fa: 178 }) };
+  M.cable_fly = { view: 'front', eq: [{ type: 'cable', anchor: [95, 12] }], props: post(97, 4, 90) + post(3, 4, 90), A: o(FSTAND, { hand: [83, 28], eb: -1 }), B: o(FSTAND, { hand: [53, 56], eb: -1 }) };
+  M.low_high_cable_fly = { view: 'front', eq: [{ type: 'cable', anchor: [95, 86] }], props: post(97, 4, 90) + post(3, 4, 90), A: o(FSTAND, { hand: [78, 50], eb: 1 }), B: o(FSTAND, { hand: [53, 24], eb: 1 }) };
+  M.push_up = { eq: [], A: o(lineBody([40, 78], [92, 86.5]), { hand: [41, 86], eb: -1, ft: 30 }), B: o(lineBody([40, 61], [92, 86.5]), { hand: [41, 86], eb: -1, ft: 30 }) };
+  // ---- shoulders
+  M.seated_db_shoulder_press = frontPress('db', seat(50, 75) + pad(50, 72, 50, 38, 18), 1);
+  M.machine_shoulder_press = frontPress('handle', seat(50, 75) + pad(50, 72, 50, 38, 18), 1);
+  M.smith_shoulder_press = frontPress('bar', seat(50, 75) + post(14, 4, 90) + post(86, 4, 90), 1);
+  M.ohp = frontPress('bar');
+  M.arnold_press = { view: 'front', eq: ['db'], props: seat(50, 75) + pad(50, 72, 50, 38, 18), A: o(FSEAT, { ua: 20, us: 0.45, fa: 180 }), B: o(FSEAT, { ua: 165, fa: 178 }) };
+  M.db_lateral = { view: 'front', eq: ['db'], A: o(FSTAND, { ua: 8, fa: 8 }), B: o(FSTAND, { ua: 88, fa: 92 }) };
+  M.cable_lateral = { view: 'front', eq: [{ type: 'cable', anchor: [6, 86] }], props: post(3, 4, 90) + post(97, 4, 90), A: o(FSTAND, { ua: 10, fa: 12 }), B: o(FSTAND, { ua: 88, fa: 92 }) };
+  M.machine_lateral = { view: 'front', eq: ['handle'], props: seat(50, 75), A: o(FSEAT, { ua: 10, fa: 40, fs: 0.5 }), B: o(FSEAT, { ua: 85, fa: 95, fs: 0.5 }) };
+  M.face_pull = { eq: [{ type: 'rope', anchor: [90, 22] }], props: tower(90, 22), A: o(STAND, { hand: [76, 24], eb: 1 }), B: o(STAND, { hand: [55, 18], eb: -1 }) };
+  M.rear_delt_machine = { view: 'front', eq: ['handle'], props: seat(50, 75), A: o(FSEAT, { ua: 80, us: 0.3, fa: 80, fs: 0.3 }), B: o(FSEAT, { ua: 90, fa: 90 }) };
+  M.db_rear_delt = { view: 'front', eq: ['db'], A: o(FSTAND, { hy: 56, tl: 0.6, foot: [56, 86.5], ua: 4, fa: 4 }), B: o(FSTAND, { hy: 56, tl: 0.6, foot: [56, 86.5], ua: 84, fa: 86 }) };
+  M.cable_rear_delt = { view: 'front', eq: [{ type: 'cable', anchor: [6, 22] }], props: post(3, 4, 90) + post(97, 4, 90), A: o(FSTAND, { hand: [45, 30], eb: -1 }), B: o(FSTAND, { hand: [83, 27], eb: -1 }) };
+  // ---- triceps
+  M.rope_pushdown = { eq: [{ type: 'rope', anchor: [64, 8] }], props: tower(64, 8), A: o(STAND, { t: 172, ua: 8, fa: 150 }), B: o(STAND, { t: 172, ua: 6, fa: 4 }) };
+  M.bar_pushdown = { eq: [{ type: 'cable', anchor: [64, 8] }], props: tower(64, 8), A: o(STAND, { t: 172, ua: 8, fa: 150 }), B: o(STAND, { t: 172, ua: 6, fa: 4 }) };
+  M.overhead_cable_ext = { eq: [{ type: 'rope', anchor: [16, 84] }], props: tower(16, 84), tf: UP, A: o(STAND, { t: 168, ua: 170, fa: -20 }), B: o(STAND, { t: 168, ua: 172, fa: 172 }) };
+  M.db_overhead_ext = { eq: ['db'], tf: UP, A: o(STAND, { ua: 176, fa: -12 }), B: o(STAND, { ua: 178, fa: 178 }) };
+  M.skull_crusher = { eq: ['ez'], props: bench(28, 74, 62), A: o(LIE, { ua: 188, fa: 255 }), B: o(LIE, { ua: 182, fa: 180 }) };
+  M.bench_dips = { eq: [], props: bench(14, 38, 62), A: o({ hx: 44, hy: 77, t: 178, foot: [82, 86.5], kb: -1, ft: 0 }, { hand: [37, 61], eb: 1 }), B: o({ hx: 45, hy: 63, t: 178, foot: [82, 86.5], kb: -1, ft: 0 }, { hand: [37, 61], eb: 1 }) };
+  M.dips = { eq: [], floor: false, props: hbar(40, 64, 46) + post(44, 46, 90), A: { hx: 50, hy: 62, t: 172, th: 8, sh: -50, hand: [53, 46], eb: 1 }, B: { hx: 50, hy: 47, t: 176, th: 8, sh: -50, hand: [53, 46], eb: 1 } };
+  M.assisted_dip = o(M.dips, { eq: [{ type: 'lever', pivot: [22, 80], at: 'knee', r: 3 }], props: hbar(40, 64, 46) + post(44, 46, 90) + post(20, 30, 90) });
+  M.db_kickback = { eq: ['db1'], props: bench(44, 82, 64), A: { hx: 40, hy: 50, t: 100, foot: [36, 86.5], kb: -1, foot2: [30, 61], kb2: -1, hand2: [70, 63], eb2: 1, ua: -80, fa: 2 }, B: { hx: 40, hy: 50, t: 100, foot: [36, 86.5], kb: -1, foot2: [30, 61], kb2: -1, hand2: [70, 63], eb2: 1, ua: -80, fa: -82 } };
+  // ---- back
+  M.lat_pulldown = { view: 'front', eq: [{ type: 'hbar', anchor: [50, 2] }], props: seat(50, 75) + pulley(50, 3), A: o(FSEAT, { hand: [74, 16], eb: -1 }), B: o(FSEAT, { hand: [69, 40], eb: -1 }) };
+  M.close_grip_pulldown = { view: 'front', eq: [{ type: 'hbar', anchor: [50, 2] }], props: seat(50, 75) + pulley(50, 3), A: o(FSEAT, { hand: [55, 17], eb: -1 }), B: o(FSEAT, { hand: [54, 42], eb: -1 }) };
+  M.pullup = { view: 'front', floor: false, eq: [], props: hbar(16, 84, 8), A: { hx: 50, hy: 62, t: 180, th: 4, sh: 0, hand: [65, 8], eb: 1 }, B: { hx: 50, hy: 47, t: 180, th: 4, sh: 0, hand: [65, 8], eb: 1 } };
+  M.chin_up = o(M.pullup, { A: o(M.pullup.A, { hand: [58, 8] }), B: o(M.pullup.B, { hand: [58, 8] }) });
+  M.assisted_pullup = o(M.pullup, { eq: [], props: hbar(16, 84, 8) + post(50, 76, 90), A: o(M.pullup.A, { th: 0, ts: 0.5, sh: 0 }), B: o(M.pullup.B, { th: 0, ts: 0.5, sh: 0 }) });
+  M.seated_cable_row = { eq: [{ type: 'cable', anchor: [92, 78] }], props: tower(92, 78) + pad(26, 80, 52, 80, 5) + pad(74, 74, 74, 86, 4), A: { hx: 40, hy: 74, t: 150, foot: [72, 80], kb: -1, ft: 175, hand: [76, 70], eb: -1 }, B: { hx: 40, hy: 74, t: 186, foot: [72, 80], kb: -1, ft: 175, hand: [47, 64], eb: 1 } };
+  M.db_row = { eq: ['db1'], props: bench(44, 82, 64), A: { hx: 40, hy: 50, t: 100, foot: [36, 86.5], kb: -1, foot2: [30, 61], kb2: -1, hand2: [70, 63], eb2: 1, hand: [64, 80], eb: 1 }, B: { hx: 40, hy: 50, t: 100, foot: [36, 86.5], kb: -1, foot2: [30, 61], kb2: -1, hand2: [70, 63], eb2: 1, hand: [50, 62], eb: 1 } };
+  M.single_arm_cable_row = { eq: [{ type: 'cable', anchor: [92, 54] }], props: tower(92, 54), A: o(STAND, { t: 172, hand: [76, 54], eb: -1, ua2: 20, fa2: 150 }), B: o(STAND, { t: 182, hand: [47, 52], eb: 1, ua2: 20, fa2: 150 }) };
+  M.chest_supported_row = { eq: ['handle', { type: 'lever', pivot: [80, 88] }], props: pad(52, 62, 72, 38, 6) + post(62, 52, 90), A: { hx: 40, hy: 56, t: 128, foot: [40, 86.5], kb: -1, rel: [2, 26], eb: 1 }, B: { hx: 40, hy: 56, t: 128, foot: [40, 86.5], kb: -1, rel: [-8, 13], eb: 1 } };
+  M.incline_db_row = o(M.chest_supported_row, { eq: ['db'] });
+  M.tbar_row = { eq: [{ type: 'lever', pivot: [8, 87] }, 'bar'], A: { hx: 42, hy: 50, t: 122, foot: [50, 86.5], kb: -1, hand: [64, 78], eb: 1 }, B: { hx: 42, hy: 50, t: 122, foot: [50, 86.5], kb: -1, hand: [56, 62], eb: 1 } };
+  M.barbell_row = { eq: ['bar'], A: { hx: 42, hy: 50, t: 122, foot: [50, 86.5], kb: -1, hand: [62, 78], eb: 1 }, B: { hx: 42, hy: 50, t: 122, foot: [50, 86.5], kb: -1, hand: [52, 62], eb: 1 } };
+  M.inverted_row = { eq: [], props: hbar(28, 46, 46) + post(30, 46, 90), A: o(lineBody([36, 70], [97, 86.5]), { hand: [38, 46], eb: -1, ft: 170 }), B: o(lineBody([38, 55], [97, 86.5]), { hand: [38, 46], eb: -1, ft: 170 }) };
+  M.straight_arm_pulldown = { eq: [{ type: 'cable', anchor: [88, 10] }], props: tower(88, 10), A: o(STAND, { t: 165, ua: 140, fa: 140 }), B: o(STAND, { t: 165, ua: 15, fa: 15 }) };
+  M.db_pullover = { eq: ['db'], props: bench(28, 74, 62), A: o(LIE, { ua: 255, fa: 258 }), B: o(LIE, { ua: 182, fa: 180 }) };
+  M.db_shrug = { view: 'front', eq: ['db'], A: o(FSTAND, { ua: 6, fa: 2 }), B: o(FSTAND, { ua: 6, fa: 2, sy: -4 }) };
+  M.barbell_shrug = { view: 'front', eq: ['bar'], A: o(FSTAND, { ua: 6, fa: 2 }), B: o(FSTAND, { ua: 6, fa: 2, sy: -4 }) };
+  // ---- biceps
+  M.barbell_curl = curl('bar'); M.ez_curl = curl('ez'); M.reverse_curl = curl('ez'); M.db_curl = curl('db'); M.hammer_curl = curl('db');
+  M.cable_curl = curl('cable', [70, 86]); M.rope_hammer_curl = curl('rope', [70, 86]);
+  M.preacher_machine = { eq: ['handle'], props: seat(40, 75) + pad(46, 52, 62, 63, 5) + post(56, 64, 90), A: o(SEAT, { ua: 55, fa: 30 }), B: o(SEAT, { ua: 55, fa: 205 }) };
+  M.incline_db_curl = { eq: ['db'], props: pad(54, 75, 32, 47, 5) + seat(56, 76), A: { hx: 52, hy: 71, t: 215, foot: [74, 86.5], kb: -1, ua: -6, fa: -4 }, B: { hx: 52, hy: 71, t: 215, foot: [74, 86.5], kb: -1, ua: -6, fa: 150 } };
+  M.concentration_curl = { eq: ['db1'], props: seat(40, 75), A: o(SEAT, { t: 150, ua: 15, fa: 8, ua2: 45, fa2: 30 }), B: o(SEAT, { t: 150, ua: 15, fa: 175, ua2: 45, fa2: 30 }) };
+  // ---- legs
+  M.back_squat = squat([{ type: 'bar', at: 'shoulder' }], [-2, 4], 150);
+  M.smith_squat = squat([{ type: 'bar', at: 'shoulder' }], [-2, 4], 155, post(52, 6, 90) + hbar(42, 62, 6));
+  M.front_squat = squat([{ type: 'bar', at: 'hand' }], [7, 0], 165);
+  M.goblet_squat = squat(['kb'], [7, 9], 160);
+  M.hack_squat = { eq: ['handle'], props: pad(30, 40, 66, 84, 3) + pad(60, 88, 76, 72, 3), A: { hx: 44, hy: 50, t: 205, foot: [66, 80], kb: -1, ft: 135, rel: [3, 6], eb: 1 }, B: { hx: 52, hy: 62, t: 205, foot: [66, 80], kb: -1, ft: 135, rel: [3, 6], eb: 1 } };
+  M.leg_press = { eq: [{ type: 'plat' }], props: pad(42, 76, 22, 56, 5) + post(36, 78, 90) + pad(56, 46, 90, 12, 2), A: { hx: 40, hy: 72, t: 225, foot: [55, 54], kb: 1, ft: 135, hand: [40, 80], eb: 1 }, B: { hx: 40, hy: 72, t: 225, foot: [64, 47], kb: 1, ft: 135, hand: [40, 80], eb: 1 } };
+  M.leg_press_high = o(M.leg_press, { A: o(M.leg_press.A, { foot: [52, 50] }), B: o(M.leg_press.B, { foot: [61, 43] }) });
+  M.leg_press_calf = o(M.leg_press, { A: o(M.leg_press.B, { ft: 135 }), B: o(M.leg_press.B, { foot: [65, 46], ft: 75 }) });
+  M.bulgarian_split_squat = { eq: ['db'], props: bench(6, 30, 62), A: { hx: 44, hy: 54, t: 178, foot: [64, 86.5], kb: -1, foot2: [24, 58], kb2: -1, ft2: 200, ua: 3, fa: 3 }, B: { hx: 42, hy: 68, t: 172, foot: [64, 86.5], kb: -1, foot2: [24, 58], kb2: -1, ft2: 200, ua: 3, fa: 3 } };
+  M.walking_lunge = { eq: ['db'], A: { hx: 48, hy: 52, t: 180, foot: [64, 86.5], kb: -1, foot2: [32, 86.5], kb2: -1, ft2: 60, ua: 2, fa: 2 }, B: { hx: 48, hy: 67, t: 178, foot: [64, 86.5], kb: -1, foot2: [32, 86.5], kb2: -1, ft2: 60, ua: 2, fa: 2 } };
+  M.db_step_up = { eq: ['db'], tf: UP, props: '<path d="M56 66H84V90H56z" fill="' + PF + '" stroke="' + P + '" stroke-width="1.5"/>', A: { hx: 52, hy: 54, t: 176, foot: [66, 63.5], kb: -1, foot2: [44, 86.5], kb2: -1, ua: 2, fa: 2 }, B: { hx: 64, hy: 31, t: 180, foot: [66, 63.5], kb: -1, foot2: [58, 58], kb2: -1, ua: 2, fa: 2 } };
+  M.leg_extension = { eq: [{ type: 'lever', pivot: [58, 64], at: 'ankle', r: 3 }], props: seat(46, 69, [2, 34]), A: { hx: 40, hy: 64, t: 184, th: 90, sh: 4, ua: 5, fa: 20 }, B: { hx: 40, hy: 64, t: 184, th: 90, sh: 86, ua: 5, fa: 20 } };
+  M.lying_leg_curl = { eq: [{ type: 'lever', pivot: [76, 62], at: 'ankle', r: 3 }], props: bench(22, 76, 65), A: { hx: 58, hy: 60, t: -90, th: 90, sh: 90, ft: 0, hand: [28, 72], eb: 1 }, B: { hx: 58, hy: 60, t: -90, th: 90, sh: 205, ft: 115, hand: [28, 72], eb: 1 } };
+  M.seated_leg_curl = { eq: [{ type: 'lever', pivot: [58, 66], at: 'ankle', r: 3 }], props: seat(46, 71, [2, 34]) + pad(50, 60, 60, 60, 3), A: { hx: 40, hy: 66, t: 182, th: 90, sh: 88, ua: 5, fa: 20 }, B: { hx: 40, hy: 66, t: 182, th: 90, sh: -12, ua: 5, fa: 20 } };
+  function hinge(eq, deep) { return { eq: eq, A: o(STAND, { hx: 48, foot: [52, 86.5], ua: 0, fa: 0 }), B: o(STAND, { hx: 38, hy: deep ? 58 : 54, foot: [52, 86.5], t: 102, ua: 0, fa: 0 }) }; }
+  M.db_rdl = hinge(['db']); M.rdl_barbell = hinge(['bar']);
+  M.deadlift = { eq: ['bar'], A: { hx: 40, hy: 64, t: 128, foot: [52, 86.5], kb: -1, hand: [56, 79.5], eb: 1 }, B: o(STAND, { hx: 48, foot: [52, 86.5], hand: [52, 56], eb: 1 }) };
+  M.cable_pull_through = { eq: [{ type: 'cable', anchor: [8, 86] }], props: tower(5, 86), A: o(STAND, { hx: 42, hy: 54, foot: [54, 86.5], t: 108, hand: [52, 76], eb: 1 }), B: o(STAND, { hx: 48, foot: [54, 86.5], hand: [54, 58], eb: 1 }) };
+  M.back_extension = { eq: [], props: pad(54, 62, 58, 54, 6) + pad(22, 84, 30, 80, 4) + post(40, 66, 90), A: { hx: 52, hy: 56, t: 22, foot: [26, 82], kb: 1, ft: 200, ua: 200, fa: 200 }, B: { hx: 52, hy: 56, t: 135, foot: [26, 82], kb: 1, ft: 200, ua: 315, fa: 315 } };
+  // ---- calves
+  M.standing_calf = { eq: [{ type: 'lever', pivot: [30, 16], at: 'shoulder', r: 3.5 }], props: post(28, 4, 90) + pad(44, 89, 60, 89, 3), A: o(STAND, { foot: [51, 86], ft: 90 }), B: o(STAND, { hy: 48, foot: [50, 82], ft: 42 }) };
+  M.smith_calf = { eq: [{ type: 'bar', at: 'shoulder' }], props: post(52, 6, 90) + pad(44, 89, 60, 89, 3), A: o(STAND, { foot: [51, 86], ft: 90, rel: [-2, 4], eb: -1 }), B: o(STAND, { hy: 48, foot: [50, 82], ft: 42, rel: [-2, 4], eb: -1 }) };
+  M.db_calf = { eq: ['db1'], props: pad(44, 89, 60, 89, 3), A: o(STAND, { foot: [51, 86], ft: 90, th2: 0, sh2: -70, ft2: 20, ua: 2, fa: 2 }), B: o(STAND, { hy: 48, foot: [50, 82], ft: 42, th2: 0, sh2: -70, ft2: 20, ua: 2, fa: 2 }) };
+  M.seated_calf = { eq: [{ type: 'lever', pivot: [74, 60], at: 'knee', r: 3 }], props: seat(42, 69), A: { hx: 40, hy: 65, t: 180, th: 90, foot: [58, 85], kb: -1, ft: 90, ua: 30, fa: 60 }, B: { hx: 40, hy: 65, t: 180, th: 90, foot: [58, 81], kb: -1, ft: 40, ua: 30, fa: 60 } };
+  // ---- abs
+  var KNEEL = { hx: 50, hy: 68, t: 170, th: 0, sh: -90, ft: 0 };
+  M.cable_crunch = { eq: [{ type: 'rope', anchor: [68, 4] }], props: tower(68, 4), A: o(KNEEL, { t: 168, rel: [3, -2], eb: -1 }), B: o(KNEEL, { t: 82, rel: [3, -2], eb: -1 }) };
+  M.hanging_leg_raise = { floor: false, eq: [], props: hbar(30, 70, 6), tf: 'translate(6 0) scale(.88)', A: { hx: 50, hy: 58, t: 180, th: 2, sh: 2, ft: 60, hand: [52, 6], eb: -1 }, B: { hx: 50, hy: 58, t: 180, th: 92, sh: 92, ft: 170, hand: [52, 6], eb: -1 } };
+  var BACK = { hx: 60, hy: 83, t: -90, foot: [80, 86.5], kb: -1, ft: 60 };
+  M.crunch = { eq: [], A: o(BACK, { rel: [-5, -5], eb: 1 }), B: o(BACK, { t: -122, rel: [-5, -5], eb: 1 }) };
+  M.plank = { eq: [], dur: 3.4, A: o(lineBody([33, 72], [92, 86.5]), { ua: 0, fa: -90, ft: 25 }), B: o(lineBody([33, 71], [92, 86.5]), { ua: 0, fa: -90, ft: 25 }) };
+  M.side_plank = { eq: [], dur: 3, A: o(lineBody([32, 70], [92, 86.5]), { ua: 0, fa: -90, ua2: 178, fa2: 178, ft: 0 }), B: o(lineBody([32, 66], [92, 86.5]), { ua: 0, fa: -90, ua2: 178, fa2: 178, ft: 0 }) };
+  M.dead_bug = { eq: [], A: { hx: 62, hy: 83, t: -90, ua: 180, fa: 180, ua2: 180, fa2: 180, th: 180, sh: 90, th2: 180, sh2: 90, ft: 180 }, B: { hx: 62, hy: 83, t: -90, ua: 255, fa: 258, ua2: 180, fa2: 180, th: 180, sh: 90, th2: 98, sh2: 95, ft: 180 } };
+  M.reverse_crunch = { eq: [], A: { hx: 60, hy: 83, t: -90, ua: 90, fa: 90, th: 150, sh: 92, ft: 180 }, B: { hx: 58, hy: 78, t: -84, ua: 90, fa: 90, th: 215, sh: 150, ft: 240 } };
+  M.lying_leg_raise = { eq: [], A: { hx: 56, hy: 83, t: -90, ua: 90, fa: 90, th: 88, sh: 88, ft: 180 }, B: { hx: 56, hy: 83, t: -90, ua: 90, fa: 90, th: 178, sh: 178, ft: 268 } };
+  M.ab_wheel = { eq: ['wheel'], A: { hx: 46, hy: 68, t: 140, foot: [29, 86.5], kb: 1, ft: 0, hand: [61, 79], eb: 1 }, B: { hx: 56, hy: 75, t: 100, foot: [29, 86.5], kb: 1, ft: 0, hand: [88, 79], eb: 1 } };
+  M.decline_crunch = { eq: [], props: pad(18, 76, 76, 56, 5) + post(30, 74, 90) + post(68, 60, 90), A: { hx: 62, hy: 55, t: -71, th: 72, sh: 0, ft: 90, rel: [-5, -5], eb: 1 }, B: { hx: 62, hy: 55, t: -165, th: 72, sh: 0, ft: 90, rel: [-5, -5], eb: 1 } };
+  M.russian_twist = { view: 'front', eq: [], A: { hx: 50, hy: 82, t: 172, tl: 0.9, th: 140, ts: 0.6, sh: 30, ss: 0.7, ft: 90, hand: [66, 62], hand2: [34, 62], eb: 1 }, B: { hx: 50, hy: 82, t: 188, tl: 0.9, th: 140, ts: 0.6, sh: 30, ss: 0.7, ft: 90, hand: [34, 62], hand2: [66, 62], eb: -1 } };
+  M.cable_woodchop = { view: 'front', eq: [{ type: 'cable1', anchor: [94, 8], at: 'hand' }], props: post(97, 4, 90), A: o(FSTAND, { hand: [76, 18], hand2: [24, 18], eb: -1 }), B: o(FSTAND, { hand: [32, 70], hand2: [68, 70], eb: 1 }) };
+  M.pallof_press = { eq: [{ type: 'cable', anchor: [6, 50] }], props: tower(4, 50), A: o(STAND, { hand: [56, 44], eb: 1 }), B: o(STAND, { hand: [74, 40], eb: 1 }) };
+  // ---- glutes
+  function thrust(eq) { return { eq: eq, props: bench(8, 32, 58), A: { hx: 50, hy: 80, t: -140, foot: [72, 86.5], kb: -1, hand: [52, 74], eb: 1 }, B: { hx: 54, hy: 62, t: -98, foot: [72, 86.5], kb: -1, hand: [56, 56], eb: 1 } }; }
+  M.barbell_hip_thrust = thrust([{ type: 'bar', at: 'hip' }]);
+  M.hip_thrust_machine = thrust([{ type: 'lever', pivot: [94, 70], at: 'hip', r: 3.5 }]);
+  M.db_glute_bridge = { eq: [{ type: 'kb', at: 'hip' }], A: { hx: 55, hy: 84, t: -90, foot: [74, 86.5], kb: -1, ua: 90, fa: 90, hand: [56, 78], eb: 1 }, B: { hx: 58, hy: 72, t: -64, foot: [74, 86.5], kb: -1, hand: [59, 66], eb: 1 } };
+  M.hip_abduction = { view: 'front', eq: [{ type: 'pad', at: 'knee' }], props: seat(50, 75), A: o(FSEAT, { th: 6, ts: 0.5, sh: 0, ua: 10, fa: 10 }), B: o(FSEAT, { th: 62, ts: 0.6, sh: 24, ua: 10, fa: 10 }) };
+  M.hip_adduction = o(M.hip_abduction, { A: M.hip_abduction.B, B: M.hip_abduction.A });
+  M.cable_abduction = { view: 'front', eq: [{ type: 'cable1', anchor: [8, 86], at: 'ankle' }], props: post(3, 4, 90), A: o(FSTAND, { th: 4, sh: 1, th2: 4, sh2: 1, ua: 6, fa: 4 }), B: o(FSTAND, { th: 34, sh: 34, th2: 4, sh2: 1, ua: 6, fa: 4 }) };
+  // ---- cardio
+  var WALK = { hx: 50, hy: 52, t: 178 };
+  M.Treadmill = { eq: [], dur: 1.2, props: pad(18, 87, 84, 87, 3) + pad(80, 86, 88, 50, 2) + pad(84, 50, 74, 48, 2), A: o(WALK, { foot: [64, 85], foot2: [38, 85], kb2: -1, kb: -1, ua: 25, fa: 60, ua2: -25, fa2: 10 }), B: o(WALK, { foot: [38, 85], foot2: [64, 85], kb2: -1, kb: -1, ua: -25, fa: 10, ua2: 25, fa2: 60 }) };
+  M['Cross trainer'] = o(M.Treadmill, { dur: 1.6, props: pad(30, 84, 76, 84, 3) + post(76, 30, 90), A: o(M.Treadmill.A, { hy: 48, foot: [62, 80], foot2: [40, 84], hand: [70, 38], hand2: [60, 48] }), B: o(M.Treadmill.B, { hy: 48, foot: [40, 84], foot2: [62, 80], hand: [60, 48], hand2: [70, 38] }) });
+  M['Stair climber'] = o(M.Treadmill, { dur: 1.4, tf: UP, props: '<path d="M30 89V78H50V67H70V56H90" fill="none" stroke="' + P + '" stroke-width="2.5"/>', A: o(WALK, { hx: 52, hy: 40, t: 172, foot: [58, 66], foot2: [44, 77], kb: -1, kb2: -1, ua: 20, fa: 50, ua2: -10, fa2: 10 }), B: o(WALK, { hx: 54, hy: 37, t: 172, foot: [58, 66], foot2: [66, 55], kb: -1, kb2: -1, ua: -10, fa: 10, ua2: 20, fa2: 50 }) });
+  M['Stationary bike'] = { eq: [], dur: 1.1, props: '<circle cx="58" cy="76" r="8" fill="none" stroke="' + P + '" stroke-width="2"/>' + pad(40, 50, 48, 50, 3) + post(44, 52, 90) + pad(66, 40, 72, 40, 3) + post(70, 42, 90), A: { hx: 44, hy: 46, t: 160, foot: [64, 70], foot2: [52, 82], kb: -1, kb2: -1, hand: [69, 40], eb: 1 }, B: { hx: 44, hy: 46, t: 160, foot: [52, 82], foot2: [64, 70], kb: -1, kb2: -1, hand: [69, 40], eb: 1 } };
+  M['Rowing machine'] = { eq: [{ type: 'cable', anchor: [86, 74] }], dur: 2, props: pad(14, 86, 90, 86, 3) + '<circle cx="86" cy="74" r="6" fill="' + PF + '" stroke="' + P + '" stroke-width="2"/>', A: { hx: 44, hy: 80, t: 152, foot: [70, 80], kb: 1, ft: 160, hand: [76, 70], eb: -1 }, B: { hx: 30, hy: 80, t: 198, foot: [70, 80], kb: 1, ft: 160, hand: [42, 64], eb: 1 } };
+  return M;
+})();
+
+/* Which animation each machine tile shows. */
+var MACHINE_MOVE = {'Chest press':'machine_chest_press','Incline chest press':'incline_machine_press','Pec deck / rear delt fly':'pec_deck','Shoulder press':'machine_shoulder_press','Lateral raise machine':'machine_lateral','Lat pulldown':'lat_pulldown','Seated cable row':'seated_cable_row','Chest-supported row':'chest_supported_row','T-bar row':'tbar_row','Assisted pull-up / dip':'assisted_pullup','Preacher curl machine':'preacher_machine',
+  'Cable crossover (2 pulleys)':'cable_fly','Single cable station':'cable_curl','Rope, V-bar, straight bar':'rope_pushdown','Leg press':'leg_press','Hack squat':'hack_squat','Smith machine':'smith_squat','Leg extension':'leg_extension','Lying leg curl':'lying_leg_curl','Seated leg curl':'seated_leg_curl','Hip abduction / adduction':'hip_abduction','Hip thrust machine':'hip_thrust_machine','Standing calf raise':'standing_calf','Seated calf raise':'seated_calf',
+  'Dumbbells':'db_curl','Barbell + plates':'barbell_curl','EZ bar':'ez_curl','Squat / power rack':'back_squat','Flat bench':'flat_db_press','Adjustable incline bench':'incline_db_press','Pull-up bar':'pullup','Dip station':'dips','Ab wheel':'ab_wheel','Decline / ab bench':'decline_crunch','Roman chair / back extension':'back_extension',
+  'Treadmill':'Treadmill','Stationary bike':'Stationary bike','Cross trainer':'Cross trainer','Rowing machine':'Rowing machine','Stair climber':'Stair climber'};
+function moveAnim(key, cls) {
+  if (!key || !Object.prototype.hasOwnProperty.call(MOVES, key)) return '<span class="anim none ' + (cls || '') + '" aria-hidden="true">' + I.gym + '</span>';
+  return '<span class="anim ' + (cls || '') + '" aria-hidden="true">' + RIG.svg(key, MOVES[key]) + '</span>';
 }
-function exAnim(id, cls) { return anim(Object.prototype.hasOwnProperty.call(ILLU, id) ? ILLU[id] : null, cls); }
+function exAnim(id, cls) { return moveAnim(id, cls); }
 var SMALL_CHECK = I.check.replace('width="20" height="20"', 'width="14" height="14"');
 
 /* ------------------------------------------------------------------ *
@@ -963,13 +1261,13 @@ function render() {
   var views = { today: vToday, workout: vWorkout, plan: vPlan, logs: vLogs, photos: vPhotos, gym: vGym };
   var nav = '';
   if (S.view !== 'workout') {
-    var tabs = [['today', 'Home', I.home], ['plan', 'Plan', I.plan], null, ['logs', 'Progress', I.logs], ['photos', 'Photos', I.photo], ['gym', 'My gym', I.gym]];
+    var tabs = [['today', 'Home', I.home], ['plan', 'Plan', I.plan], null, ['logs', 'Progress', I.logs], ['gym', 'My gym', I.gym]];
     var wo = S.workout;
     var fab = wo ? '<button class="fab" data-act="nav" data-view="workout" aria-label="' + (wo.stoppedAt ? 'Workout timer stopped, open it' : 'Workout in progress, open it') + '">' + I.flame + '<i class="dot' + (wo.stoppedAt ? ' off' : '') + '"></i></button>'
       : '<button class="fab" data-act="start" data-key="' + (S.pickDay || nextDayKey()) + '" aria-label="Start the next workout">' + I.flame + '</button>';
     nav = '<nav class="tabs" aria-label="Main">' + tabs.map(function (t) {
       if (!t) return fab;
-      return '<button data-act="nav" data-view="' + t[0] + '"' + (S.view === t[0] ? ' aria-current="page"' : '') + '>' + t[2] + '<span>' + t[1] + '</span></button>';
+      return '<button data-act="nav" data-view="' + t[0] + '"' + (S.view === t[0] || (t[0] === 'logs' && S.view === 'photos') ? ' aria-current="page"' : '') + '>' + t[2] + '<span>' + t[1] + '</span></button>';
     }).join('') + '</nav>';
   }
   app.innerHTML = '<div class="shell' + (nav ? ' with-nav' : '') + '"><main class="wrap">' + views[S.view]() + '</main></div>' + nav;
@@ -1029,7 +1327,7 @@ function vToday() {
   var tg = gymDoneKey(tk);
   var doneToday = hasSession(tk) ? '<div class="card between" style="background:var(--tint)"><b>Today’s workout is logged ✓</b></div>'
     : tg ? '<div class="card between" style="background:var(--tint)"><div class="stack" style="gap:2px"><b>Gym done today ✓</b><span class="tiny muted">' + h(DAY_BY_KEY[tg].name + ': ' + DAY_BY_KEY[tg].focus) + ', not logged</span></div><button class="btn btn-ghost btn-sm" style="min-height:44px" data-act="gymStatus" data-date="' + tk + '" data-v="none">Undo</button></div>' : '';
-  var list = resolveDay(day), first = list.find(function (x) { return ILLU[x.id]; }) || list[0];
+  var list = resolveDay(day), first = list[0];
   var focus = '<div class="focus stack"><span class="lime-tag" style="align-self:flex-start">● Today’s focus</span><h2>' + h(day.name) + '<br>' + h(day.focus) + '</h2>' +
     '<div class="meta"><span>🔥 ≈ ' + dayKcal(day) + ' kcal</span><span>⏳ 90 min</span></div>' +
     '<button class="go" data-act="start" data-key="' + key + '">Start Workout ›</button>' + (first ? exAnim(first.id, 'art') : '') + '</div>';
@@ -1203,13 +1501,14 @@ function cardioCard(c, ci) {
   var pills = INTENSITY.map(function (n, i) { return '<button class="pill" data-act="cInt" data-ci="' + ci + '" data-i="' + i + '" aria-pressed="' + (c.intensity === i) + '">' + n + '</button>'; }).join('');
   var note = cardioNote(c);
   return '<section class="card stack cardio' + (c.done ? ' done' : '') + '">' +
-    '<div class="between"><h3 class="ex-name">' + h(c.label) + '</h3><span class="kcal" id="cK' + ci + '">≈ ' + Math.round(cardioKcal(c.machine, c.intensity, sec / 60)) + ' kcal</span></div>' +
+    '<div class="row" style="gap:12px">' + (MOVES[c.machine] ? moveAnim(c.machine) : '') + '<div class="between" style="flex:1"><h3 class="ex-name">' + h(c.label) + '</h3><span class="kcal" id="cK' + ci + '">≈ ' + Math.round(cardioKcal(c.machine, c.intensity, sec / 60)) + ' kcal</span></div></div>' +
     '<div class="modes" role="group" aria-label="' + (c.kind === 'warmup' ? 'How you warm up today' : 'Machine') + '">' + modes + '</div>' +
     (note ? '<span class="tiny muted">' + h(note) + '</span>' : '') +
     (stretchOnly ? '' : '<div class="row" style="flex-wrap:wrap;gap:6px">' + pills + '</div><span class="tiny muted">' + INTENSITY_HINT[c.intensity] + '</span>') +
     '<div class="between"><div class="stack" style="gap:0"><span class="ctime" id="cT' + ci + '">' + fmtRest(sec) + '</span><span class="tiny muted">target ' + fmtRest(c.target) + '</span></div>' +
     '<div class="row" style="gap:6px"><button class="btn btn-soft btn-sm" data-act="cReset" data-ci="' + ci + '">Reset</button>' +
     '<button class="btn ' + (running ? 'btn-ghost' : 'btn-primary') + ' btn-sm" style="min-height:44px;min-width:84px" data-act="cToggle" data-ci="' + ci + '">' + (running ? 'Pause' : (sec ? 'Resume' : 'Start')) + '</button></div></div>' +
+    '<label class="mins">Started without the timer? Set minutes done<input class="input" type="number" inputmode="decimal" min="0" max="300" step="0.5" data-act="cMin" data-ci="' + ci + '" placeholder="min" aria-label="' + h(c.label) + ' minutes done"></label>' +
     '<button class="btn btn-ghost btn-sm" data-act="cDone" data-ci="' + ci + '" aria-pressed="' + c.done + '">' + (c.done ? 'Done ✓ (tap to undo)' : 'Mark done') + '</button></section>';
 }
 
@@ -1349,7 +1648,7 @@ function vLogs() {
   prKeys.sort(function (a, b) { return S.data.prs[b].e1rm - S.data.prs[a].e1rm; });
   var prs = prKeys.slice(0, 12).map(function (k) { var p = S.data.prs[k]; return '<div class="list-row"><span>' + h(p.name) + '</span><span>' + h(p.kg) + ' kg × ' + h(p.reps) + '</span></div>'; }).join('') ||
     '<span class="small muted">Your best set for each exercise appears after your first workout.</span>';
-  return '<div class="stack"><h1>Logs</h1><div class="cols"><div class="stack">' +
+  return '<div class="stack"><h1>Progress</h1>' + '<div class="seg" role="group" aria-label="Progress view"><button data-act="nav" data-view="logs" aria-pressed="' + (S.view === 'logs') + '">Logs</button><button data-act="nav" data-view="photos" aria-pressed="' + (S.view === 'photos') + '">Photos</button></div>' + '<div class="cols"><div class="stack">' +
     '<div class="card stack"><div class="between"><button class="icon-btn" style="background:var(--surface2)" data-act="month" data-d="-1" aria-label="Previous month">' + I.back + '</button><b>' + h(m.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })) + '</b><button class="icon-btn" style="background:var(--surface2);transform:scaleX(-1)" data-act="month" data-d="1" aria-label="Next month">' + I.back + '</button></div><div class="cal">' + cal + '</div>' +
     '<div class="legend"><span><i style="background:var(--accent)"></i>Trained</span><span><i style="background:var(--danger)"></i>Missed</span><span>Tap a day to fill it in</span></div></div>' +
     habitsCard() +
@@ -1369,7 +1668,7 @@ function vPhotos() {
   var thumbs = list.slice(0, 16).map(function (p) {
     return '<button data-act="compare" data-id="' + h(p.file_id) + '" aria-pressed="' + (right && p.file_id === right.file_id) + '" aria-label="Compare photo from ' + h(p.date) + '"><span data-photo="' + h(p.file_id) + '" style="display:block;width:100%;height:100%">' + h(p.date.slice(5)) + '</span></button>';
   }).join('');
-  return '<div class="stack"><div class="between"><h1>Progress</h1><label class="btn btn-primary btn-sm" style="min-height:44px">+ Add photo<input type="file" accept="image/*" data-act="photoFile" style="display:none"></label></div>' +
+  return '<div class="stack"><h1>Progress</h1>' + '<div class="seg" role="group" aria-label="Progress view"><button data-act="nav" data-view="logs" aria-pressed="' + (S.view === 'logs') + '">Logs</button><button data-act="nav" data-view="photos" aria-pressed="' + (S.view === 'photos') + '">Photos</button></div>' + '<div class="between"><h2>Photos</h2><label class="btn btn-primary btn-sm" style="min-height:44px">+ Add photo<input type="file" accept="image/*" data-act="photoFile" style="display:none"></label></div>' +
     '<div class="row">' + poses + '</div>' +
     '<div class="compare">' + slot(first, 'First photo') + slot(right && right !== first ? right : null, 'Latest photo') + '</div>' +
     (right ? '<button class="btn btn-ghost btn-sm" style="min-height:44px;color:var(--danger);border-color:var(--line)" data-act="delPhoto" data-id="' + h(right.file_id) + '">Delete the ' + (right === first ? 'first' : 'right') + ' photo (' + h(niceDate(right.date)) + ')</button>' : '') +
@@ -1431,7 +1730,7 @@ function vGym() {
   var groups = EQUIPMENT.map(function (g) {
     return '<section class="stack" style="gap:10px"><span class="section-title">' + h(g[0]) + '</span><div class="mgrid">' +
       g[1].map(function (item) {
-        return '<div class="mcard' + (eq[item] ? ' on' : '') + '">' + anim(Object.prototype.hasOwnProperty.call(MACHINE_ILLU, item) ? MACHINE_ILLU[item] : null) +
+        return '<div class="mcard' + (eq[item] ? ' on' : '') + '">' + moveAnim(MACHINE_MOVE[item]) +
           '<button class="mtoggle" data-act="equip" data-item="' + h(item) + '" aria-pressed="' + !!eq[item] + '"><span>' + h(item) + '</span><span class="box" aria-hidden="true">' + SMALL_CHECK + '</span></button></div>';
       }).join('') + '</div></section>';
   }).join('');
@@ -1444,7 +1743,7 @@ function vGym() {
     '<span class="tiny muted" style="line-height:1.45">Import and merge adds workouts and check-ins from a file (for example your Google Sheet history) without deleting anything already in the app.</span>' +
     '<button class="btn btn-ghost btn-block" data-act="markGaps">Mark days with no data as missed</button>' +
     '<span class="tiny muted" style="line-height:1.45">From your first logged day to yesterday, every day with no workout is marked missed. Sundays are rest days and are skipped.</span>' +
-    '<span class="credit">' + ILLU_CREDIT + '</span></section></div>';
+    '</section></div>';
 }
 
 /* ------------------------------------------------------------------ *
@@ -1498,7 +1797,7 @@ function howtoModal(id) {
   var e = EX[id];
   var own = S.data.videos[id] || '', item = exerciseItem(id);
   openModal('<div class="stack"><div class="stack" style="gap:4px"><h2>' + h(e[0]) + '</h2><span class="small muted">' + h(e[1]) + (item ? ', uses: ' + h(item) : '') + '</span></div>' +
-    (ILLU[id] ? exAnim(id, 'lg') + '<span class="credit">' + (ILLU_SIMILAR[id] ? 'Similar movement shown. ' : '') + ILLU_CREDIT + '</span>' : '') +
+    exAnim(id, 'lg') +
     '<a class="btn btn-primary btn-block" href="' + h(videoUrl(id)) + '" target="_blank" rel="noopener">' + I.play + (own ? 'Watch your saved video' : 'Watch a demo on YouTube') + '</a>' +
     '<span class="section-title">How to do it</span><ol class="cues">' + e[3].map(function (c) { return '<li>' + h(c) + '</li>'; }).join('') + '</ol>' +
     '<label class="field">Save your favourite demo video link for this exercise<input class="input" id="vidUrl" type="url" placeholder="https://youtube.com/…" value="' + h(own) + '"></label>' +
@@ -1680,7 +1979,7 @@ document.addEventListener('click', function (ev) {
   var t = ev.target.closest('[data-act]'); if (!t) return;
   var act = t.getAttribute('data-act'), wo = S.workout;
   if (act === 'closeOverlay') { if (ev.target === t) closeModal(); return; }
-  if (act === 'field' || act === 'photoFile' || act === 'sleepField' || act === 'checkDate' || act === 'sleepDate' || act === 'sleepDT') return;
+  if (act === 'field' || act === 'cMin' || act === 'photoFile' || act === 'sleepField' || act === 'checkDate' || act === 'sleepDate' || act === 'sleepDT') return;
   var ei = +t.getAttribute('data-ei'), si = +t.getAttribute('data-si');
   switch (act) {
     case 'nav': S.view = t.getAttribute('data-view'); if (S.view !== 'gym') S.equipmentDraft = null; render(); window.scrollTo(0, 0); break;
@@ -1817,6 +2116,10 @@ document.addEventListener('change', function (ev) {
   var t = ev.target, act = t.getAttribute('data-act');
   if (act === 'photoFile' && t.files[0]) { addPhoto(t.files[0]); t.value = ''; }
   if (act === 'restore' && t.files[0]) { restoreBackup(t.files[0]); t.value = ''; }
+  if (act === 'cMin' && S.workout) {
+    var cm = S.workout.cardio[+t.getAttribute('data-ci')], mv = Math.min(300, Math.max(0, num(t.value)));
+    if (cm && t.value !== '') { cm.acc = Math.round(mv * 60) * 1000; if (cm.since) cm.since = Date.now(); cm.alerted = cardioSec(cm) >= cm.target; markActive(); persist(); t.blur(); setTimeout(rerender, 0); toast(cm.label + ' set to ' + fmtRest(cardioSec(cm))); }
+  }
   if (act === 'importMerge' && t.files[0]) { importMerge(t.files[0]); t.value = ''; }
   if (act === 'sleepDT') {
     var box = t.closest('[data-sleep]');
